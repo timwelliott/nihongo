@@ -342,6 +342,7 @@
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Lesson study sections">
             <button type="button" data-subtab="dialogue" class="lesson-subtab pill-active btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🎙️ Audio Dialogue</button>
             <button type="button" data-subtab="vocab" class="lesson-subtab btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🗂️ Vocabulary Breakdown</button>
+            <button type="button" data-subtab="kanji" class="lesson-subtab btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">漢 Unit Kanji Lesson</button>
             <button type="button" data-subtab="grammar" class="lesson-subtab btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">📘 Grammar &amp; Culture Notes</button>
           </div>
 
@@ -369,8 +370,41 @@
           </div>
 
           <div id="subtab-vocab" class="lesson-subpanel hidden space-y-3">
-            <p class="text-sm text-muted">Tap any vocabulary card to hear pronunciation, or mark words you feel confident with.</p>
+            <p class="text-sm text-muted">Every name, particle, and word from this unit's audio dialogue is included below. Tap any card to hear it or mark it mastered.</p>
             <div id="vocabCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div id="subtab-kanji" class="lesson-subpanel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="unitKanjiIntro" class="text-sm text-muted">Learn the key Kanji used in this unit's dialogue, hear their readings, and trace them.</p>
+              <span id="unitKanjiCount" class="text-xs font-bold px-2.5 py-1 rounded-lg surface-subtle"></span>
+            </div>
+            <div id="unitKanjiCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div class="surface-subtle rounded-3xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 id="unitKmTitle" class="text-base sm:text-lg font-bold">🔗 Connect Kana ↔ Kanji (Unit Drill)</h4>
+                  <p class="text-xs sm:text-sm text-muted">Tap a Kanji on the left, then tap its matching Kana reading on the right.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="unitKmScore" class="text-xs font-bold px-2.5 py-1 rounded-lg surface-card">0 / 0 matched</span>
+                  <button id="btnUnitKmHints" type="button" class="btn-secondary rounded-xl px-3 py-1.5 text-xs font-bold min-h-[38px]">English Hints: OFF</button>
+                  <button id="btnUnitKmShuffle" type="button" class="btn-secondary rounded-xl px-3 py-1.5 text-xs font-bold min-h-[38px]">↻ New Round</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-muted px-1">Kanji</div>
+                  <div id="unitKmLeft" class="space-y-2.5"></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-muted px-1">Kana Reading</div>
+                  <div id="unitKmRight" class="space-y-2.5"></div>
+                </div>
+              </div>
+              <div id="unitKmFeedback" class="hidden rounded-2xl p-3.5 text-sm font-semibold border-2"></div>
+            </div>
           </div>
 
           <div id="subtab-grammar" class="lesson-subpanel hidden space-y-4">
@@ -468,17 +502,22 @@
             <p class="text-sm text-muted">Build sentences with tiles, type Romaji → Hiragana / Katakana / Kanji with live selection, or trace Kana &amp; Kanji.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-wmode="tiles" class="wmode-btn pill-active btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🧩 Sentence Tiles</button>
-            <button type="button" data-wmode="type" class="wmode-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">⌨️ Romaji → Kana / Kanji IME</button>
+            <button type="button" data-wmode="tiles" class="wmode-btn pill-active btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🧩 Blocks → ⌨️ Type</button>
+            <button type="button" data-wmode="match" class="wmode-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🔗 Kana ↔ Kanji</button>
+            <button type="button" data-wmode="type" class="wmode-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">⌨️ Word &amp; Free IME</button>
             <button type="button" data-wmode="draw" class="wmode-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[46px]">🖌️ Trace Kana &amp; Kanji</button>
           </div>
         </div>
 
-        <!-- Writing Submode 1: Sentence Tiles (15 exercises across 5 units) -->
+        <!-- Writing Submode 1: 2-Step Guided Writing (Step 1: Sentence Blocks -> Step 2: Type Manually) -->
         <div id="wmode-tiles" class="wmode-panel space-y-5">
-          <div class="surface-subtle rounded-3xl p-5 space-y-2">
+          <div class="surface-subtle rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-bold uppercase tracking-wider text-muted">Build this sentence in Japanese:</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btnWtStep1Tab" type="button" class="pill-active btn-secondary rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[40px]">Step 1: Build with Blocks</button>
+                <span class="text-xs font-bold text-muted">→</span>
+                <button id="btnWtStep2Tab" type="button" class="btn-secondary rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[40px]">Step 2: Type Manually</button>
+              </div>
               <div class="flex items-center gap-2">
                 <span id="wtCounter" class="text-xs font-bold text-muted">Exercise 1 / 15</span>
                 <button id="btnWtPrev" type="button" class="btn-secondary rounded-lg px-3 py-1 text-xs font-bold min-h-[36px]">← Prev</button>
@@ -489,25 +528,127 @@
             <div id="wtGrammarTip" class="text-sm text-muted"></div>
           </div>
 
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-muted">Your Japanese Sentence (tap a placed tile to remove it):</span>
-              <button id="btnWtClear" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px]">Clear All</button>
+          <!-- STEP 1: SENTENCE BLOCKS -->
+          <div id="wtStep1Box" class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-muted">Step 1 — Your Japanese Phrase (tap a placed block to remove it):</span>
+                <button id="btnWtClear" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px]">Clear All</button>
+              </div>
+              <div id="wtAnswerTray" class="surface-subtle rounded-2xl p-4 min-h-[76px] flex flex-wrap gap-2.5 items-center"></div>
             </div>
-            <div id="wtAnswerTray" class="surface-subtle rounded-2xl p-4 min-h-[76px] flex flex-wrap gap-2.5 items-center"></div>
+
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase text-muted">Tap Sentence Blocks in Order:</span>
+              <div id="wtTileBank" class="flex flex-wrap gap-3"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="btnWtCheck" type="button" class="btn-primary tap-target rounded-2xl px-6 py-3 text-base font-bold">Check Sentence</button>
+              <button id="btnWtHearTarget" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">🔊 Hear Hint</button>
+              <button id="btnWtNext" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">Next Prompt →</button>
+            </div>
+            <div id="wtFeedback" class="hidden rounded-2xl p-4 font-semibold border-2 space-y-3">
+              <div id="wtFeedbackText"></div>
+              <div id="wtFeedbackAction" class="hidden flex flex-wrap gap-2">
+                <button id="btnGoStep2Type" type="button" class="btn-primary tap-target rounded-2xl px-5 py-2.5 text-sm sm:text-base font-bold">Step 2: Now Type This Phrase Manually →</button>
+              </div>
+            </div>
           </div>
 
-          <div class="space-y-2">
-            <span class="text-xs font-bold uppercase text-muted">Tap Tiles in Order:</span>
-            <div id="wtTileBank" class="flex flex-wrap gap-3"></div>
+          <!-- STEP 2: TYPE THE SAME PHRASE MANUALLY -->
+          <div id="wtStep2Box" class="hidden space-y-4">
+            <div class="surface-subtle rounded-2xl p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-muted">Step 2 — Now Type It Manually (Romaji → Kana / Kanji)</span>
+                <div class="flex flex-wrap gap-2">
+                  <button id="btnWtStep2ToggleHint" type="button" class="btn-secondary rounded-lg px-3 py-1 text-xs font-bold min-h-[36px]">Show Japanese Reference</button>
+                  <button id="btnWtStep2Hear" type="button" class="btn-secondary rounded-lg px-3 py-1 text-xs font-bold min-h-[36px]">🔊 Hear Phrase</button>
+                </div>
+              </div>
+              <div id="wtStep2RomajiGuide" class="text-sm font-semibold text-muted"></div>
+              <div id="wtStep2RefJp" class="hidden jp-text text-lg font-bold pt-1"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 items-center">
+              <span class="text-xs font-bold uppercase text-muted">Convert Romaji To:</span>
+              <button type="button" data-step2ime="hiragana" class="step2-ime-btn btn-secondary rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">あ Hiragana</button>
+              <button type="button" data-step2ime="katakana" class="step2-ime-btn btn-secondary rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">ア Katakana</button>
+              <button type="button" data-step2ime="kanji" class="step2-ime-btn pill-active btn-secondary rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">漢 Kana + Kanji</button>
+            </div>
+
+            <div class="surface-subtle rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold uppercase text-muted">Your Typed Japanese Phrase</span>
+                <div class="flex gap-2">
+                  <button id="btnWtTypeSpeak" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px]">🔊 Speak Output</button>
+                  <button id="btnWtTypeClear" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px]">Clear</button>
+                </div>
+              </div>
+              <div id="wtTypeComposedOut" class="surface-card rounded-xl p-4 min-h-[68px] jp-text text-2xl sm:text-3xl font-bold break-words"></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <label class="sm:col-span-9 block space-y-1">
+                  <span class="text-xs font-bold text-muted">Type Romaji word by word (or use the Tap Keyboard below), then tap a Kanji/Kana candidate:</span>
+                  <input id="wtTypeInput" type="text" inputmode="latin" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" class="w-full rounded-xl surface-card px-4 py-3 text-lg font-bold min-h-[54px]" placeholder="Type romaji for the next word..." />
+                </label>
+                <button id="btnWtTypeCommit" type="button" class="sm:col-span-3 btn-secondary tap-target rounded-xl px-4 py-3 text-sm font-bold">Commit Word ↵</button>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase text-muted">Tap to Select Kanji / Kana Candidate:</span>
+                  <button id="btnToggleWtStep2Kb" type="button" class="btn-secondary rounded-lg px-3 py-1 text-xs font-bold min-h-[36px]">⌨️ Hide Tap Keyboard</button>
+                </div>
+                <div id="wtTypeCandidates" class="flex flex-wrap gap-2 min-h-[46px] items-center"></div>
+              </div>
+
+              <div id="wtStep2TapKeyboard" class="surface-card rounded-2xl p-3 space-y-2"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button id="btnWtTypeCheck" type="button" class="btn-primary tap-target rounded-2xl px-6 py-3 text-base font-bold">Check Manual Typing</button>
+              <button id="btnWtTypeReveal" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">Show Answer</button>
+              <button id="btnWtBackToStep1" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">← Back to Step 1 Blocks</button>
+              <button id="btnWtTypeNext" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">Next Phrase (Step 1) →</button>
+            </div>
+            <div id="wtTypeFeedback" class="hidden rounded-2xl p-4 font-semibold border-2"></div>
+          </div>
+        </div>
+
+        <!-- Writing Submode 1B: Connect Kana <-> Kanji Matching Exercise -->
+        <div id="wmode-match" class="wmode-panel hidden space-y-4">
+          <div class="surface-subtle rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold">🔗 Connect Kana ↔ Kanji</h3>
+                <p class="text-sm text-muted">Tap a Kanji or Kanji word on the left, then tap its matching Kana reading on the right. No timer—go at your own pace.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="pracKmScore" class="text-xs font-bold px-3 py-1.5 rounded-xl surface-card">0 / 0 matched</span>
+                <button id="btnPracKmHints" type="button" class="btn-secondary rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold min-h-[42px]">English Hints: OFF</button>
+                <button id="btnPracKmShuffle" type="button" class="btn-primary rounded-xl px-4 py-2 text-xs sm:text-sm font-bold min-h-[42px]">↻ New Round</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-kmfilter="all" class="km-filter-btn pill-active btn-secondary rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">All Kanji &amp; Words</button>
+              <button type="button" data-kmfilter="words" class="km-filter-btn btn-secondary rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">Kanji Words</button>
+              <button type="button" data-kmfilter="chars" class="km-filter-btn btn-secondary rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold min-h-[40px]">Single Kanji</button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap gap-3">
-            <button id="btnWtCheck" type="button" class="btn-primary tap-target rounded-2xl px-6 py-3 text-base font-bold">Check Sentence</button>
-            <button id="btnWtHearTarget" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">🔊 Hear Hint</button>
-            <button id="btnWtNext" type="button" class="btn-secondary tap-target rounded-2xl px-5 py-3 text-base font-bold">Next Prompt →</button>
+          <div class="grid grid-cols-2 gap-3 sm:gap-5">
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-muted px-1">Kanji</div>
+              <div id="pracKmLeft" class="space-y-2.5"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-muted px-1">Kana Reading</div>
+              <div id="pracKmRight" class="space-y-2.5"></div>
+            </div>
           </div>
-          <div id="wtFeedback" class="hidden rounded-2xl p-4 font-semibold border-2"></div>
+
+          <div id="pracKmFeedback" class="hidden rounded-2xl p-4 font-semibold border-2"></div>
         </div>
 
         <!-- Writing Submode 2: Full Romaji -> Hiragana / Katakana / Kanji IME Writer -->
@@ -582,7 +723,7 @@
             <div class="flex flex-wrap gap-2">
               <button type="button" data-tracescript="hiragana" class="trace-script-btn pill-active btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[44px]">あ Hiragana</button>
               <button type="button" data-tracescript="katakana" class="trace-script-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[44px]">ア Katakana</button>
-              <button type="button" data-tracescript="kanji" class="trace-script-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[44px]">漢 Kanji (24 Essential)</button>
+              <button type="button" data-tracescript="kanji" class="trace-script-btn btn-secondary rounded-xl px-4 py-2 text-sm font-bold min-h-[44px]">漢 Kanji (All Unit &amp; Essential)</button>
             </div>
             <span id="drawCounter" class="text-xs font-bold text-muted">1 / 46</span>
           </div>
@@ -1018,10 +1159,30 @@
             { speaker: "Kenji", pitch: 0.92, jp: "いいですね！よろしくお願いします。", romaji: "Ii desu ne! Yoroshiku onegai shimasu.", en: "That's great! Pleased to meet you." }
           ],
           vocab: [
-            { jp: "はじめまして", romaji: "hajimemashite", pos: "Expression", en: "Nice to meet you", note: "Used the very first time you meet someone." },
-            { jp: "勉強しています", romaji: "benkyō shite imasu", pos: "Verb phrase", en: "am studying", note: "〜ています expresses an ongoing action." },
-            { jp: "今", romaji: "ima", pos: "Noun", en: "now", note: "Often placed at the start of a sentence." },
-            { jp: "よろしくお願いします", romaji: "yoroshiku onegai shimasu", pos: "Expression", en: "Pleased to meet you", note: "Essential polite closing to any introduction." }
+            { jp: "はじめまして", kana: "はじめまして", romaji: "hajimemashite", pos: "Expression", en: "Nice to meet you", note: "Used the very first time you meet someone." },
+            { jp: "けんじ", kana: "けんじ", romaji: "Kenji", pos: "Name", en: "Kenji (Japanese given name)", note: "Your conversation partner's name in this unit's dialogue." },
+            { jp: "です", kana: "です", romaji: "desu", pos: "Copula", en: "is / am / are (polite)", note: "Polite sentence ending used after nouns and adjectives." },
+            { jp: "エリオット・ティモシー", kana: "エリオット・ティモシー", romaji: "Eriotto Timoshī", pos: "Name", en: "Elliott Timothy", note: "Your name in Japanese family-name-first order, written in Katakana." },
+            { jp: "日本語", kana: "にほんご", romaji: "Nihongo", pos: "Noun", en: "Japanese language", note: "日本 (Japan) + 語 (language)." },
+            { jp: "が", kana: "が", romaji: "ga", pos: "Particle", en: "subject marker", note: "Marks what someone is good at, likes, or notices (日本語がお上手)." },
+            { jp: "お上手", kana: "おじょうず", romaji: "ojōzu", pos: "Na-adj", en: "skillful / very good at", note: "Polite compliment using honorific お + 上手 (skillful)." },
+            { jp: "ですね", kana: "ですね", romaji: "desu ne", pos: "Ending", en: "isn't it! / right?", note: "Adds warm, friendly agreement to the end of a polite sentence." },
+            { jp: "ありがとうございます", kana: "ありがとうございます", romaji: "arigatō gozaimasu", pos: "Expression", en: "Thank you very much", note: "Polite way to thank anyone or respond to a compliment." },
+            { jp: "今", kana: "いま", romaji: "ima", pos: "Noun", en: "now / right now", note: "Often placed at the start of a sentence." },
+            { jp: "を", kana: "を", romaji: "o", pos: "Particle", en: "direct object marker", note: "Marks the object of an action (日本語を勉強しています)." },
+            { jp: "勉強しています", kana: "べんきょうしています", romaji: "benkyō shite imasu", pos: "Verb phrase", en: "am studying", note: "勉強 (study) + しています (ongoing action)." },
+            { jp: "いい", kana: "いい", romaji: "ii", pos: "I-adj", en: "good / nice / great", note: "Paired with ですね → いいですね! (That's great!)." },
+            { jp: "よろしくお願いします", kana: "よろしくおねがいします", romaji: "yoroshiku onegai shimasu", pos: "Expression", en: "Pleased to meet you", note: "Essential polite closing to any introduction." }
+          ],
+          kanji: [
+            { char: "日", meaning: "sun / day", on: "ニチ・ジツ", kun: "ひ・か", strokes: 4, word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Looks like a window framing the rising sun." },
+            { char: "本", meaning: "origin / book", on: "ホン", kun: "もと", strokes: 5, word: "日本", kana: "にほん", romaji: "Nihon", wordEn: "Japan (origin of the sun)", tip: "A tree (木) with a line marking its roots/origin." },
+            { char: "語", meaning: "language / word", on: "ゴ", kun: "かた(る)", strokes: 14, word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Speech (言) + five (五) + mouth (口) = words & language." },
+            { char: "上", meaning: "up / above / good", on: "ジョウ", kun: "うえ・あ(がる)", strokes: 3, word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful / good at", tip: "Points upward above a flat baseline." },
+            { char: "手", meaning: "hand", on: "シュ", kun: "て", strokes: 4, word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful (lit. 'good hand')", tip: "Looks like fingers spreading out from a palm." },
+            { char: "今", meaning: "now / present", on: "コン・キン", kun: "いま", strokes: 4, word: "今", kana: "いま", romaji: "ima", wordEn: "now", tip: "A roof sheltering this exact moment." },
+            { char: "勉", meaning: "diligence / exert", on: "ベン", kun: "つと(める)", strokes: 10, word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "Includes 力 (power/effort) on the right." },
+            { char: "強", meaning: "strong / push oneself", on: "キョウ・ゴウ", kun: "つよ(い)", strokes: 11, word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "A bow (弓) drawn strong — together 勉強 means study." }
           ],
           grammar: [
             { title: "1. Topic Particle は (wa) & Polite です (desu)", body: "Basic Japanese frame: [Topic] は [Description] です. As a particle, は is pronounced 'wa'. When the topic is obvious ('I'), Japanese speakers often drop 私は and say simply エリオットです." },
@@ -1040,10 +1201,34 @@
             { speaker: "Staff", pitch: 1.05, jp: "まっすぐ行って、右にあります。", romaji: "Massugu itte, migi ni arimasu.", en: "Go straight, and it's on the right." }
           ],
           vocab: [
-            { jp: "ゆっくり", romaji: "yukkuri", pos: "Adverb", en: "slowly", note: "Works with speaking, walking, or relaxing." },
-            { jp: "少し", romaji: "sukoshi", pos: "Adverb", en: "a little / a moment", note: "Softens requests and makes them extra polite." },
-            { jp: "もちろん", romaji: "mochiron", pos: "Adverb", en: "of course", note: "Friendly, reassuring confirmation." },
-            { jp: "どこ", romaji: "doko", pos: "Pronoun", en: "where", note: "Pair with は〜ですか to ask where anything is." }
+            { jp: "スタッフ", kana: "スタッフ", romaji: "sutaffu", pos: "Name / Role", en: "staff member", note: "The staff member speaking with you in this unit's dialogue." },
+            { jp: "いらっしゃいませ", kana: "いらっしゃいませ", romaji: "irasshaimase", pos: "Expression", en: "Welcome! (to a shop/facility)", note: "Standard polite greeting from staff—you don't need to repeat it back." },
+            { jp: "ご案内しますね", kana: "ごあんないしますね", romaji: "go-annai shimasu ne", pos: "Verb phrase", en: "I'll guide / assist you", note: "案内 (guidance) with polite ご〜します." },
+            { jp: "すみません", kana: "すみません", romaji: "sumimasen", pos: "Expression", en: "Excuse me / Pardon me", note: "Polite way to get someone's attention before making a request." },
+            { jp: "少し", kana: "すこし", romaji: "sukoshi", pos: "Adverb", en: "a little / a moment", note: "Softens requests and makes them extra polite." },
+            { jp: "ゆっくり", kana: "ゆっくり", romaji: "yukkuri", pos: "Adverb", en: "slowly", note: "Works with speaking, walking, or relaxing." },
+            { jp: "話していただけますか", kana: "はなしていただけますか", romaji: "hanashite itadakemasu ka", pos: "Verb phrase", en: "could you kindly speak…?", note: "話して (speak) + いただけますか (extra-polite 'could you')." },
+            { jp: "はい", kana: "はい", romaji: "hai", pos: "Interjection", en: "yes", note: "Clear, polite affirmative." },
+            { jp: "もちろん", kana: "もちろん", romaji: "mochiron", pos: "Adverb", en: "of course", note: "Friendly, reassuring confirmation." },
+            { jp: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", pos: "Na-adj", en: "okay / all right / no problem", note: "One of the most useful reassuring words in everyday Japanese." },
+            { jp: "ですよ", kana: "ですよ", romaji: "desu yo", pos: "Ending", en: "it is! (reassuring)", note: "Adding よ adds warm confidence or helpful new info." },
+            { jp: "エレベーター", kana: "エレベーター", romaji: "erebētā", pos: "Noun", en: "elevator", note: "Katakana loanword from English 'elevator'." },
+            { jp: "は", kana: "は", romaji: "wa", pos: "Particle", en: "topic marker", note: "Written は but pronounced 'wa' when marking the topic." },
+            { jp: "どこ", kana: "どこ", romaji: "doko", pos: "Pronoun", en: "where", note: "Pair with は〜ですか to ask where anything is." },
+            { jp: "ですか", kana: "ですか", romaji: "desu ka", pos: "Ending", en: "is it? (question)", note: "Adding か turns any polite statement into a question." },
+            { jp: "まっすぐ", kana: "まっすぐ", romaji: "massugu", pos: "Adverb", en: "straight ahead", note: "Used for directions (まっすぐ行って = go straight)." },
+            { jp: "行って", kana: "いって", romaji: "itte", pos: "Verb (て-form)", en: "go (and then…)", note: "て-form of 行く (go), used to chain steps in directions." },
+            { jp: "右", kana: "みぎ", romaji: "migi", pos: "Noun", en: "right (direction)", note: "Opposite of 左 (hidari — left)." },
+            { jp: "に", kana: "に", romaji: "ni", pos: "Particle", en: "at / on (location)", note: "Marks where something exists with あります." },
+            { jp: "あります", kana: "あります", romaji: "arimasu", pos: "Verb", en: "there is / it is located", note: "Used for inanimate things like elevators, rooms, and stations." }
+          ],
+          kanji: [
+            { char: "少", meaning: "a little / few", on: "ショウ", kun: "すこ(し)・すく(ない)", strokes: 4, word: "少し", kana: "すこし", romaji: "sukoshi", wordEn: "a little", tip: "Small (小) with an extra slash cutting it even smaller." },
+            { char: "話", meaning: "speak / talk / story", on: "ワ", kun: "はな(す)・はなし", strokes: 13, word: "話して", kana: "はなして", romaji: "hanashite", wordEn: "speak (te-form)", tip: "Words (言) + tongue (舌) = speaking." },
+            { char: "大", meaning: "big / great", on: "ダイ・タイ", kun: "おお(きい)", strokes: 3, word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / all right", tip: "A person stretching both arms wide." },
+            { char: "丈", meaning: "sturdy / height", on: "ジョウ", kun: "たけ", strokes: 3, word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / no problem", tip: "Part of 大丈夫 (originally 'a strong, reliable person')." },
+            { char: "行", meaning: "go / travel", on: "コウ・ギョウ", kun: "い(く)・ゆ(く)", strokes: 6, word: "行って", kana: "いって", romaji: "itte", wordEn: "go (and…)", tip: "Looks like a crossroads where you walk forward." },
+            { char: "右", meaning: "right (direction)", on: "ウ・ユウ", kun: "みぎ", strokes: 5, word: "右", kana: "みぎ", romaji: "migi", wordEn: "right side", tip: "A hand above a mouth (口) — right hand brings food to mouth." }
           ],
           grammar: [
             { title: "1. Polite Requests: 〜てください vs 〜ていただけますか", body: "Verb (て-form) + ください means 'Please do ~'. Upgrading to 〜ていただけますか means 'Could you kindly ~?', ideal for staff and strangers." },
@@ -1062,10 +1247,33 @@
             { speaker: "Server", pitch: 1.08, jp: "少々お待ちください。", romaji: "Shōshō omachi kudasai.", en: "Please wait just a moment." }
           ],
           vocab: [
-            { jp: "注文", romaji: "chūmon", pos: "Noun", en: "order", note: "Staff add ご to make it honorific: ご注文." },
-            { jp: "緑茶", romaji: "ryokucha", pos: "Noun", en: "green tea", note: "緑 (green) + 茶 (tea)." },
-            { jp: "ひとつ", romaji: "hitotsu", pos: "Counter", en: "one (item)", note: "Safe general counter for menu items." },
-            { jp: "お会計", romaji: "okaikei", pos: "Noun", en: "the check / bill", note: "Say お会計をお願いします when ready to pay." }
+            { jp: "店員", kana: "てんいん", romaji: "ten'in", pos: "Name / Role", en: "server / café staff", note: "The server taking your order in this unit's dialogue." },
+            { jp: "ご注文", kana: "ごちゅうもん", romaji: "go-chūmon", pos: "Noun", en: "your order (polite)", note: "注文 (order) with honorific ご." },
+            { jp: "お決まりですか", kana: "おきまりですか", romaji: "okimari desu ka", pos: "Expression", en: "have you decided?", note: "Polite phrase servers use to ask if you're ready to order." },
+            { jp: "はい", kana: "はい", romaji: "hai", pos: "Interjection", en: "yes", note: "Polite confirmation." },
+            { jp: "熱い", kana: "あつい", romaji: "atsui", pos: "I-adj", en: "hot (drink / touch)", note: "Used for hot tea, soup, or food (different Kanji from hot weather 暑い)." },
+            { jp: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", pos: "Noun", en: "green tea", note: "緑 (green) + 茶 (tea)." },
+            { jp: "ひとつ", kana: "ひとつ", romaji: "hitotsu", pos: "Counter", en: "one (item)", note: "Safe general counter for menu items." },
+            { jp: "ください", kana: "ください", romaji: "kudasai", pos: "Expression", en: "please give me", note: "Put after [Item] を to order anything." },
+            { jp: "かしこまりました", kana: "かしこまりました", romaji: "kashikomarimashita", pos: "Expression", en: "Certainly / Right away", note: "Very polite hospitality response from servers." },
+            { jp: "お食事", kana: "おしょくじ", romaji: "oshokuji", pos: "Noun", en: "meal / food (polite)", note: "食事 (meal) with polite お." },
+            { jp: "いかがですか", kana: "いかがですか", romaji: "ikaga desu ka", pos: "Expression", en: "how about…? / would you like…?", note: "Polite way to offer something." },
+            { jp: "この", kana: "この", romaji: "kono", pos: "Demonstrative", en: "this (+ noun)", note: "Great for pointing at a menu photo: このラーメン (this ramen)." },
+            { jp: "ラーメン", kana: "ラーメン", romaji: "rāmen", pos: "Noun", en: "ramen", note: "Written in Katakana." },
+            { jp: "も", kana: "も", romaji: "mo", pos: "Particle", en: "also / as well", note: "Replaces は or を when adding an extra item." },
+            { jp: "お願いします", kana: "おねがいします", romaji: "onegai shimasu", pos: "Expression", en: "please (polite request)", note: "Works for ordering food, asking for the bill, or requesting help." },
+            { jp: "少々", kana: "しょうしょう", romaji: "shōshō", pos: "Adverb", en: "just a moment / a little", note: "Formal version of 少し often used by staff." },
+            { jp: "お待ちください", kana: "おまちください", romaji: "omachi kudasai", pos: "Expression", en: "please wait", note: "Polite form of 待ってください." },
+            { jp: "お会計", kana: "おかいけい", romaji: "okaikei", pos: "Noun", en: "the check / bill", note: "Bonus essential café word: say お会計をお願いします when ready to pay." }
+          ],
+          kanji: [
+            { char: "注", meaning: "pour / focus / order", on: "チュウ", kun: "そそ(ぐ)", strokes: 8, word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Water radical (氵) + master (主)." },
+            { char: "文", meaning: "writing / text", on: "ブン・モン", kun: "ふみ", strokes: 4, word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Crossed strokes representing written characters." },
+            { char: "熱", meaning: "hot / heat", on: "ネツ", kun: "あつ(い)", strokes: 15, word: "熱い", kana: "あつい", romaji: "atsui", wordEn: "hot (drink/food)", tip: "The 4 dots at the bottom (灬) mean fire/heat!" },
+            { char: "緑", meaning: "green", on: "リョク", kun: "みどり", strokes: 14, word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Thread radical (糸) on the left — green silk dye." },
+            { char: "茶", meaning: "tea", on: "チャ・サ", kun: "—", strokes: 9, word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Grass/plant top (艹) + roof + tree (木) = tea leaves." },
+            { char: "食", meaning: "eat / meal / food", on: "ショク", kun: "た(べる)", strokes: 9, word: "お食事", kana: "おしょくじ", romaji: "oshokuji", wordEn: "meal / food", tip: "A roof over a bowl of good (良) food." },
+            { char: "待", meaning: "wait", on: "タイ", kun: "ま(つ)", strokes: 9, word: "お待ちください", kana: "おまちください", romaji: "omachi kudasai", wordEn: "please wait", tip: "Step/road (彳) + temple (寺) = waiting at a temple." }
           ],
           grammar: [
             { title: "1. Object Particle を (o) + ください", body: "Put the item before を and add ください: お水をください (Water, please)." },
@@ -1084,10 +1292,35 @@
             { speaker: "You", pitch: 0.96, jp: "助かりました！ありがとうございます。", romaji: "Tasukarimashita! Arigatō gozaimasu.", en: "That really helped! Thank you very much." }
           ],
           vocab: [
-            { jp: "電車", romaji: "densha", pos: "Noun", en: "train", note: "電 (electric) + 車 (vehicle)." },
-            { jp: "次の駅", romaji: "tsugi no eki", pos: "Phrase", en: "the next station", note: "の connects two nouns." },
-            { jp: "五分くらい", romaji: "go-fun kurai", pos: "Time", en: "about 5 minutes", note: "くらい means 'approximately'." },
-            { jp: "助かりました", romaji: "tasukarimashita", pos: "Expression", en: "That really helped!", note: "Warm way to thank someone who assisted you." }
+            { jp: "地元の人", kana: "じもとのひと", romaji: "jimoto no hito", pos: "Name / Role", en: "local person", note: "The helpful local passenger in this unit's dialogue." },
+            { jp: "すみません", kana: "すみません", romaji: "sumimasen", pos: "Expression", en: "Excuse me", note: "Polite opener when asking for transit help." },
+            { jp: "この", kana: "この", romaji: "kono", pos: "Demonstrative", en: "this (+ noun)", note: "この電車 = this train." },
+            { jp: "電車", kana: "でんしゃ", romaji: "densha", pos: "Noun", en: "train", note: "電 (electric) + 車 (vehicle)." },
+            { jp: "新宿", kana: "しんじゅく", romaji: "Shinjuku", pos: "Place Name", en: "Shinjuku", note: "One of Tokyo's largest train stations and districts." },
+            { jp: "に", kana: "に", romaji: "ni", pos: "Particle", en: "to (destination)", note: "Marks the destination with 行きます (新宿に行きます)." },
+            { jp: "行きますか", kana: "いきますか", romaji: "ikimasu ka", pos: "Verb", en: "does it go?", note: "Polite question form of 行く (to go)." },
+            { jp: "はい", kana: "はい", romaji: "hai", pos: "Interjection", en: "yes", note: "Polite affirmative." },
+            { jp: "行きますよ", kana: "いきますよ", romaji: "ikimasu yo", pos: "Verb", en: "it goes (reassuring)", note: "よ adds friendly reassurance." },
+            { jp: "次", kana: "つぎ", romaji: "tsugi", pos: "Noun", en: "next", note: "Used in 次の駅 (the next station)." },
+            { jp: "の", kana: "の", romaji: "no", pos: "Particle", en: "of / connecting particle", note: "Connects two nouns: 次の駅 (next station)." },
+            { jp: "駅", kana: "えき", romaji: "eki", pos: "Noun", en: "train station", note: "Seen on signs everywhere in Japan (新宿駅, 東京駅)." },
+            { jp: "どのくらい", kana: "どのくらい", romaji: "dono kurai", pos: "Question", en: "how long / how much", note: "Ask about time, distance, or cost." },
+            { jp: "かかりますか", kana: "かかりますか", romaji: "kakarimasu ka", pos: "Verb", en: "does it take (time)?", note: "From かかる (to take time or money)." },
+            { jp: "で", kana: "で", romaji: "de", pos: "Particle", en: "by (means of transport)", note: "電車で = by train; バスで = by bus." },
+            { jp: "五分", kana: "ごふん", romaji: "go-fun", pos: "Time", en: "five minutes", note: "五 (five) + 分 (minute)." },
+            { jp: "くらい", kana: "くらい", romaji: "kurai", pos: "Particle", en: "about / approximately", note: "五分くらい = about 5 minutes." },
+            { jp: "助かりました", kana: "たすかりました", romaji: "tasukarimashita", pos: "Expression", en: "That really helped!", note: "Warm way to thank someone who assisted you." },
+            { jp: "ありがとうございます", kana: "ありがとうございます", romaji: "arigatō gozaimasu", pos: "Expression", en: "Thank you very much", note: "Polite thank-you." }
+          ],
+          kanji: [
+            { char: "電", meaning: "electricity", on: "デン", kun: "—", strokes: 13, word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Rain (雨) on top + lightning bolt below = electricity." },
+            { char: "車", meaning: "vehicle / car / wheel", on: "シャ", kun: "くるま", strokes: 7, word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Top-down picture of a wheeled cart with an axle." },
+            { char: "新", meaning: "new", on: "シン", kun: "あたら(しい)", strokes: 13, word: "新宿", kana: "しんじゅく", romaji: "Shinjuku", wordEn: "Shinjuku", tip: "Standing tree + axe = freshly cut, new." },
+            { char: "次", meaning: "next / order", on: "ジ・シ", kun: "つぎ・つ(ぐ)", strokes: 6, word: "次の駅", kana: "つぎのえき", romaji: "tsugi no eki", wordEn: "the next station", tip: "Two ice drops (冫) + yawn (欠) = moving on to the next." },
+            { char: "駅", meaning: "train station", on: "エキ", kun: "—", strokes: 14, word: "駅", kana: "えき", romaji: "eki", wordEn: "station", tip: "Horse (馬) on the left — historically a post-horse relay station!" },
+            { char: "五", meaning: "five", on: "ゴ", kun: "いつ(つ)", strokes: 4, word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Four clean strokes forming a balanced '5'." },
+            { char: "分", meaning: "minute / divide / understand", on: "フン・ブン", kun: "わ(かる)", strokes: 4, word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Eight (八) + sword (刀) = dividing an hour into minutes." },
+            { char: "助", meaning: "help / save / assist", on: "ジョ", kun: "たす(ける)・たす(かる)", strokes: 7, word: "助かりました", kana: "たすかりました", romaji: "tasukarimashita", wordEn: "That really helped!", tip: "Has power (力) on the right — lending strength to help." }
           ],
           grammar: [
             { title: "1. Direction に (ni) vs Method で (de)", body: "Use に for destination (新宿に行きます) and で for mode of transport (電車で行きます)." },
@@ -1106,10 +1339,35 @@
             { speaker: "Mina", pitch: 1.1, jp: "私も音楽が大好きです。", romaji: "Watashi mo ongaku ga daisuki desu.", en: "I love music too." }
           ],
           vocab: [
-            { jp: "週末", romaji: "shūmatsu", pos: "Noun", en: "weekend", note: "週 (week) + 末 (end)." },
-            { jp: "映画", romaji: "eiga", pos: "Noun", en: "movie", note: "Pair with を見ます (watch a movie)." },
-            { jp: "大好き", romaji: "daisuki", pos: "Na-adj", en: "love / really like", note: "Stronger than 好き." },
-            { jp: "音楽", romaji: "ongaku", pos: "Noun", en: "music", note: "音 (sound) + 楽 (enjoyment)." }
+            { jp: "みな", kana: "みな", romaji: "Mina", pos: "Name", en: "Mina (Japanese given name)", note: "Your friend in this unit's dialogue." },
+            { jp: "週末", kana: "しゅうまつ", romaji: "shūmatsu", pos: "Noun", en: "weekend", note: "週 (week) + 末 (end)." },
+            { jp: "は", kana: "は", romaji: "wa", pos: "Particle", en: "topic marker", note: "Sets 'this weekend' as the topic." },
+            { jp: "何", kana: "なに", romaji: "nani", pos: "Pronoun", en: "what", note: "Used in 何をしたいですか (What do you want to do?)." },
+            { jp: "したいですか", kana: "したいですか", romaji: "shitai desu ka", pos: "Verb phrase", en: "do you want to do?", note: "します (do) → したいです (want to do) + か." },
+            { jp: "日本", kana: "にほん", romaji: "Nihon", pos: "Place Name", en: "Japan", note: "日本の映画 = Japanese movie." },
+            { jp: "映画", kana: "えいが", romaji: "eiga", pos: "Noun", en: "movie", note: "映 (project) + 画 (picture)." },
+            { jp: "見たいです", kana: "みたいです", romaji: "mitai desu", pos: "Verb phrase", en: "want to watch / see", note: "見ます (watch) → 見たいです (want to watch)." },
+            { jp: "いいですね", kana: "いいですね", romaji: "ii desu ne", pos: "Expression", en: "That's nice! / Sounds great!", note: "Warm reaction to a friend's plan." },
+            { jp: "SF", kana: "エスエフ", romaji: "esu-efu", pos: "Noun", en: "sci-fi (science fiction)", note: "Pronounced 'esu-efu' in Japanese (SF映画 = sci-fi movie)." },
+            { jp: "好き", kana: "すき", romaji: "suki", pos: "Na-adj", en: "like / fond of", note: "Always takes が before it: SF映画が好きですか." },
+            { jp: "はい", kana: "はい", romaji: "hai", pos: "Interjection", en: "yes", note: "Polite affirmative." },
+            { jp: "と", kana: "と", romaji: "to", pos: "Particle", en: "and (listing nouns)", note: "Connects nouns: SFと音楽 (sci-fi and music)." },
+            { jp: "音楽", kana: "おんがく", romaji: "ongaku", pos: "Noun", en: "music", note: "音 (sound) + 楽 (enjoyment)." },
+            { jp: "大好き", kana: "だいすき", romaji: "daisuki", pos: "Na-adj", en: "love / really like", note: "大 (big) + 好き (like) — stronger than 好き." },
+            { jp: "私", kana: "わたし", romaji: "watashi", pos: "Pronoun", en: "I / me", note: "Polite, gender-neutral pronoun for 'I'." },
+            { jp: "も", kana: "も", romaji: "mo", pos: "Particle", en: "too / also", note: "私も = me too / I also." }
+          ],
+          kanji: [
+            { char: "週", meaning: "week", on: "シュウ", kun: "—", strokes: 11, word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "Road radical (辶) wrapping around a cycle (周) = a week." },
+            { char: "末", meaning: "end / tip", on: "マツ", kun: "すえ", strokes: 5, word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "A tree (木) with a long top branch — the very end." },
+            { char: "何", meaning: "what", on: "カ", kun: "なに・なん", strokes: 7, word: "何", kana: "なに", romaji: "nani", wordEn: "what", tip: "Person (亻) + 可 = a person asking 'what?'" },
+            { char: "映", meaning: "reflect / project", on: "エイ", kun: "うつ(る)", strokes: 9, word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "Sun/light (日) + center (央) = projecting light onto a screen." },
+            { char: "画", meaning: "picture / drawing", on: "ガ・カク", kun: "—", strokes: 8, word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "A framed rice field (田) inside a border = a picture frame." },
+            { char: "見", meaning: "see / watch / look", on: "ケン", kun: "み(る)", strokes: 7, word: "見たいです", kana: "みたいです", romaji: "mitai desu", wordEn: "want to watch", tip: "An eye (目) on walking legs (儿) looking around!" },
+            { char: "好", meaning: "like / fond of", on: "コウ", kun: "す(き)・この(む)", strokes: 6, word: "大好き", kana: "だいすき", romaji: "daisuki", wordEn: "love / really like", tip: "Woman (女) + child (子) = warmth and affection." },
+            { char: "音", meaning: "sound", on: "オン・イン", kun: "おと・ね", strokes: 9, word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Stand (立) above sun/mouth (日) — sound rising up." },
+            { char: "楽", meaning: "comfort / fun / music", on: "ガク・ラク", kun: "たの(しい)", strokes: 13, word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Bells on a wooden stand (木) making joyful music." },
+            { char: "私", meaning: "I / me / private", on: "シ", kun: "わたし・わたくし", strokes: 7, word: "私", kana: "わたし", romaji: "watashi", wordEn: "I / me", tip: "Grain stalk (禾) + elbow (ム) = personal harvest / self." }
           ],
           grammar: [
             { title: "1. Desires: Verb Stem + たいです", body: "Attach たいです to the ます-stem: 見ます → 見たいです (want to watch); 行きます → 行きたいです (want to go)." },
@@ -1149,25 +1407,25 @@
       // ==================== 3. WRITING PROMPTS (3 PER UNIT = 15 TILE PROMPTS + 16 IME PROMPTS) ====================
       const TILE_WRITING_PROMPTS = [
         // Unit 1
-        { id: "w1", unit: "u1", en: "I am studying Japanese.", tip: "Pattern: [Object] を [Verb]", answer: ["日本語", "を", "勉強しています", "。"], distractors: ["は", "食べます"], romaji: "Nihongo o benkyō shite imasu." },
-        { id: "w2", unit: "u1", en: "Nice to meet you. I'm Kenji.", tip: "Pattern: はじめまして。[Name] です。", answer: ["はじめまして。", "けんじ", "です", "。"], distractors: ["を", "どこ"], romaji: "Hajimemashite. Kenji desu." },
-        { id: "w3", unit: "u1", en: "I came from America.", tip: "Pattern: [Place] から 来ました。", answer: ["アメリカ", "から", "来ました", "。"], distractors: ["に", "見ます"], romaji: "Amerika kara kimashita." },
+        { id: "w1", unit: "u1", en: "I am studying Japanese.", tip: "Pattern: [Object] を [Verb]", answer: ["日本語", "を", "勉強しています", "。"], distractors: ["は", "食べます"], romaji: "Nihongo o benkyō shite imasu.", typeGuide: "nihongo + wo + benkyoushiteimasu", accepted: ["日本語を勉強しています", "にほんごをべんきょうしています", "日本語をべんきょうしています", "にほんごを勉強しています"] },
+        { id: "w2", unit: "u1", en: "Nice to meet you. I'm Kenji.", tip: "Pattern: はじめまして。[Name] です。", answer: ["はじめまして。", "けんじ", "です", "。"], distractors: ["を", "どこ"], romaji: "Hajimemashite. Kenji desu.", typeGuide: "hajimemashite + kenji + desu", accepted: ["はじめましてけんじです", "はじめまして。けんじです", "はじめまして健二です"] },
+        { id: "w3", unit: "u1", en: "I came from America.", tip: "Pattern: [Place] から 来ました。", answer: ["アメリカ", "から", "来ました", "。"], distractors: ["に", "見ます"], romaji: "Amerika kara kimashita.", typeGuide: "amerika (Katakana/Kanji) + kara + kimashita", accepted: ["アメリカから来ました", "アメリカからきました", "あめりかからきました", "あめりかから来ました"] },
         // Unit 2
-        { id: "w4", unit: "u2", en: "Please speak slowly.", tip: "Pattern: [Adverb] + [Verb て-form] + ください", answer: ["ゆっくり", "話して", "ください", "。"], distractors: ["どこ", "ですか"], romaji: "Yukkuri hanashite kudasai." },
-        { id: "w5", unit: "u2", en: "Where is the elevator?", tip: "Pattern: [Place] は どこ ですか？", answer: ["エレベーター", "は", "どこ", "ですか？"], distractors: ["を", "ください"], romaji: "Erebētā wa doko desu ka?" },
-        { id: "w6", unit: "u2", en: "Please give me a moment.", tip: "Pattern: 少し 時間 を ください。", answer: ["少し", "時間", "を", "ください", "。"], distractors: ["は", "行きます"], romaji: "Sukoshi jikan o kudasai." },
+        { id: "w4", unit: "u2", en: "Please speak slowly.", tip: "Pattern: [Adverb] + [Verb て-form] + ください", answer: ["ゆっくり", "話して", "ください", "。"], distractors: ["どこ", "ですか"], romaji: "Yukkuri hanashite kudasai.", typeGuide: "yukkuri + hanashite + kudasai", accepted: ["ゆっくり話してください", "ゆっくりはなしてください"] },
+        { id: "w5", unit: "u2", en: "Where is the elevator?", tip: "Pattern: [Place] は どこ ですか？", answer: ["エレベーター", "は", "どこ", "ですか？"], distractors: ["を", "ください"], romaji: "Erebētā wa doko desu ka?", typeGuide: "erebe-ta- + ha + doko + desuka", accepted: ["エレベーターはどこですか", "えれべーたーはどこですか"] },
+        { id: "w6", unit: "u2", en: "Please give me a moment.", tip: "Pattern: 少し 時間 を ください。", answer: ["少し", "時間", "を", "ください", "。"], distractors: ["は", "行きます"], romaji: "Sukoshi jikan o kudasai.", typeGuide: "sukoshi + jikan + wo + kudasai", accepted: ["少し時間をください", "すこしじかんをください", "少しじかんをください", "すこし時間をください"] },
         // Unit 3
-        { id: "w7", unit: "u3", en: "Water, please.", tip: "Pattern: [Item] を ください", answer: ["お水", "を", "ください", "。"], distractors: ["は", "どこ"], romaji: "Omizu o kudasai." },
-        { id: "w8", unit: "u3", en: "One hot green tea, please.", tip: "Pattern: 熱い 緑茶 を ひとつ ください。", answer: ["熱い", "緑茶", "を", "ひとつ", "ください", "。"], distractors: ["は", "右"], romaji: "Atsui ryokucha o hitotsu kudasai." },
-        { id: "w9", unit: "u3", en: "The check, please.", tip: "Pattern: お会計 を お願いします。", answer: ["お会計", "を", "お願いします", "。"], distractors: ["に", "ですか"], romaji: "Okaikei o onegai shimasu." },
+        { id: "w7", unit: "u3", en: "Water, please.", tip: "Pattern: [Item] を ください", answer: ["お水", "を", "ください", "。"], distractors: ["は", "どこ"], romaji: "Omizu o kudasai.", typeGuide: "omizu + wo + kudasai", accepted: ["お水をください", "おみずをください", "水をください", "みずをください"] },
+        { id: "w8", unit: "u3", en: "One hot green tea, please.", tip: "Pattern: 熱い 緑茶 を ひとつ ください。", answer: ["熱い", "緑茶", "を", "ひとつ", "ください", "。"], distractors: ["は", "右"], romaji: "Atsui ryokucha o hitotsu kudasai.", typeGuide: "atsui + ryokucha + wo + hitotsu + kudasai", accepted: ["熱い緑茶をひとつください", "あついりょくちゃをひとつください", "熱い緑茶を一つください", "あつい緑茶をひとつください"] },
+        { id: "w9", unit: "u3", en: "The check, please.", tip: "Pattern: お会計 を お願いします。", answer: ["お会計", "を", "お願いします", "。"], distractors: ["に", "ですか"], romaji: "Okaikei o onegai shimasu.", typeGuide: "okaikei + wo + onegaishimasu", accepted: ["お会計をお願いします", "おかいけいをおねがいします", "お会計をおねがいします", "おかいけいをお願いします"] },
         // Unit 4
-        { id: "w10", unit: "u4", en: "This train goes to Shinjuku.", tip: "Pattern: [Topic] は [Destination] に 行きます", answer: ["この電車", "は", "新宿", "に", "行きます", "。"], distractors: ["を", "食べます"], romaji: "Kono densha wa Shinjuku ni ikimasu." },
-        { id: "w11", unit: "u4", en: "It takes about five minutes by train.", tip: "Use で for mode of transport: 電車 で", answer: ["電車", "で", "五分くらい", "です", "。"], distractors: ["を", "好き"], romaji: "Densha de go-fun kurai desu." },
-        { id: "w12", unit: "u4", en: "Go straight, and it is on the right.", tip: "Use に for location: 右 に あります", answer: ["まっすぐ行って、", "右", "に", "あります", "。"], distractors: ["を", "飲みます"], romaji: "Massugu itte, migi ni arimasu." },
+        { id: "w10", unit: "u4", en: "This train goes to Shinjuku.", tip: "Pattern: [Topic] は [Destination] に 行きます", answer: ["この電車", "は", "新宿", "に", "行きます", "。"], distractors: ["を", "食べます"], romaji: "Kono densha wa Shinjuku ni ikimasu.", typeGuide: "kono + densha + ha + shinjuku + ni + ikimasu", accepted: ["この電車は新宿に行きます", "このでんしゃはしんじゅくにいきます", "この電車はしんじゅくに行きます", "このでんしゃは新宿に行きます"] },
+        { id: "w11", unit: "u4", en: "It takes about five minutes by train.", tip: "Use で for mode of transport: 電車 で", answer: ["電車", "で", "五分くらい", "です", "。"], distractors: ["を", "好き"], romaji: "Densha de go-fun kurai desu.", typeGuide: "densha + de + gofun + kurai + desu", accepted: ["電車で五分くらいです", "でんしゃでごふんくらいです", "電車でごふんくらいです", "でんしゃで五分くらいです"] },
+        { id: "w12", unit: "u4", en: "Go straight, and it is on the right.", tip: "Use に for location: 右 に あります", answer: ["まっすぐ行って、", "右", "に", "あります", "。"], distractors: ["を", "飲みます"], romaji: "Massugu itte, migi ni arimasu.", typeGuide: "massugu + itte + migi + ni + arimasu", accepted: ["まっすぐ行って右にあります", "まっすぐ行って、右にあります", "まっすぐいってみぎにあります", "まっすぐいって右にあります"] },
         // Unit 5
-        { id: "w13", unit: "u5", en: "I love music!", tip: "Remember: 好き / 大好き uses the particle が!", answer: ["音楽", "が", "大好きです", "！"], distractors: ["を", "どこ"], romaji: "Ongaku ga daisuki desu!" },
-        { id: "w14", unit: "u5", en: "I want to watch a movie.", tip: "Pattern: [Object] を [Verb-stem + たいです]", answer: ["映画", "を", "見たいです", "。"], distractors: ["が", "です"], romaji: "Eiga o mitai desu." },
-        { id: "w15", unit: "u5", en: "I want to go to Kyoto with a friend.", tip: "Use と for 'with': 友達 と", answer: ["友達", "と", "京都", "に", "行きたいです", "。"], distractors: ["を", "食べます"], romaji: "Tomodachi to Kyōto ni ikitai desu." }
+        { id: "w13", unit: "u5", en: "I love music!", tip: "Remember: 好き / 大好き uses the particle が!", answer: ["音楽", "が", "大好きです", "！"], distractors: ["を", "どこ"], romaji: "Ongaku ga daisuki desu!", typeGuide: "ongaku + ga + daisuki + desu", accepted: ["音楽が大好きです", "おんがくがだいすきです", "音楽がだいすきです", "おんがくが大好きです"] },
+        { id: "w14", unit: "u5", en: "I want to watch a movie.", tip: "Pattern: [Object] を [Verb-stem + たいです]", answer: ["映画", "を", "見たいです", "。"], distractors: ["が", "です"], romaji: "Eiga o mitai desu.", typeGuide: "eiga + wo + mitai + desu", accepted: ["映画を見たいです", "えいがをみたいです", "映画をみたいです", "えいがを見たいです"] },
+        { id: "w15", unit: "u5", en: "I want to go to Kyoto with a friend.", tip: "Use と for 'with': 友達 と", answer: ["友達", "と", "京都", "に", "行きたいです", "。"], distractors: ["を", "食べます"], romaji: "Tomodachi to Kyōto ni ikitai desu.", typeGuide: "tomodachi + to + kyouto + ni + ikitai + desu", accepted: ["友達と京都に行きたいです", "ともだちときょうとにいきたいです", "友達ときょうとに行きたいです", "ともだちと京都に行きたいです"] }
       ];
 
       const IME_PROMPTS = [
@@ -1214,7 +1472,36 @@
         { char: "音", meaning: "sound / noise", on: "オン・イン", kun: "おと・ね", strokes: 9, w: "音楽 (ongaku) — music" },
         { char: "楽", meaning: "comfort / fun / music", on: "ガク・ラク", kun: "たの(しい)", strokes: 13, w: "音楽 (ongaku) — music · 楽しい (tanoshii) — fun" },
         { char: "勉", meaning: "exertion / diligence", on: "ベン", kun: "つと(める)", strokes: 10, w: "勉強 (benkyō) — study" },
-        { char: "強", meaning: "strong / push oneself", on: "キョウ・ゴウ", kun: "つよ(い)", strokes: 11, w: "勉強 (benkyō) — study · 強い (tsuyoi) — strong" }
+        { char: "強", meaning: "strong / push oneself", on: "キョウ・ゴウ", kun: "つよ(い)", strokes: 11, w: "勉強 (benkyō) — study · 強い (tsuyoi) — strong" },
+        { char: "上", meaning: "up / above / skillful", on: "ジョウ", kun: "うえ・あ(がる)", strokes: 3, w: "お上手 (ojōzu) — very good at" },
+        { char: "今", meaning: "now / present", on: "コン・キン", kun: "いま", strokes: 4, w: "今 (ima) — now" },
+        { char: "少", meaning: "a little / few", on: "ショウ", kun: "すこ(し)", strokes: 4, w: "少し (sukoshi) — a little" },
+        { char: "話", meaning: "speak / talk", on: "ワ", kun: "はな(す)", strokes: 13, w: "話して (hanashite) — speak" },
+        { char: "丈", meaning: "sturdy / reliable", on: "ジョウ", kun: "たけ", strokes: 3, w: "大丈夫 (daijōbu) — okay / all right" },
+        { char: "行", meaning: "go / travel", on: "コウ・ギョウ", kun: "い(く)", strokes: 6, w: "行きます (ikimasu) — go" },
+        { char: "右", meaning: "right (direction)", on: "ウ・ユウ", kun: "みぎ", strokes: 5, w: "右 (migi) — right side" },
+        { char: "注", meaning: "pour / order", on: "チュウ", kun: "そそ(ぐ)", strokes: 8, w: "注文 (chūmon) — order" },
+        { char: "文", meaning: "writing / text", on: "ブン・モン", kun: "ふみ", strokes: 4, w: "注文 (chūmon) — order" },
+        { char: "熱", meaning: "hot / heat", on: "ネツ", kun: "あつ(い)", strokes: 15, w: "熱い (atsui) — hot (drink/food)" },
+        { char: "緑", meaning: "green", on: "リョク", kun: "みどり", strokes: 14, w: "緑茶 (ryokucha) — green tea" },
+        { char: "茶", meaning: "tea", on: "チャ・サ", kun: "—", strokes: 9, w: "緑茶 (ryokucha) — green tea" },
+        { char: "食", meaning: "eat / meal", on: "ショク", kun: "た(べる)", strokes: 9, w: "お食事 (oshokuji) — meal" },
+        { char: "待", meaning: "wait", on: "タイ", kun: "ま(つ)", strokes: 9, w: "お待ちください (omachi kudasai) — please wait" },
+        { char: "電", meaning: "electricity", on: "デン", kun: "—", strokes: 13, w: "電車 (densha) — train" },
+        { char: "車", meaning: "vehicle / car", on: "シャ", kun: "くるま", strokes: 7, w: "電車 (densha) — train" },
+        { char: "新", meaning: "new", on: "シン", kun: "あたら(しい)", strokes: 13, w: "新宿 (Shinjuku) — Shinjuku" },
+        { char: "次", meaning: "next", on: "ジ・シ", kun: "つぎ", strokes: 6, w: "次の駅 (tsugi no eki) — next station" },
+        { char: "五", meaning: "five", on: "ゴ", kun: "いつ(つ)", strokes: 4, w: "五分 (go-fun) — 5 minutes" },
+        { char: "分", meaning: "minute / divide", on: "フン・ブン", kun: "わ(かる)", strokes: 4, w: "五分 (go-fun) — 5 minutes" },
+        { char: "助", meaning: "help / assist", on: "ジョ", kun: "たす(かる)", strokes: 7, w: "助かりました (tasukarimashita) — that helped!" },
+        { char: "週", meaning: "week", on: "シュウ", kun: "—", strokes: 11, w: "週末 (shūmatsu) — weekend" },
+        { char: "末", meaning: "end / tip", on: "マツ", kun: "すえ", strokes: 5, w: "週末 (shūmatsu) — weekend" },
+        { char: "何", meaning: "what", on: "カ", kun: "なに・なん", strokes: 7, w: "何 (nani) — what" },
+        { char: "映", meaning: "project / reflect", on: "エイ", kun: "うつ(る)", strokes: 9, w: "映画 (eiga) — movie" },
+        { char: "画", meaning: "picture / frame", on: "ガ・カク", kun: "—", strokes: 8, w: "映画 (eiga) — movie" },
+        { char: "見", meaning: "see / watch", on: "ケン", kun: "み(る)", strokes: 7, w: "見たいです (mitai desu) — want to watch" },
+        { char: "好", meaning: "like / fond of", on: "コウ", kun: "す(き)", strokes: 6, w: "大好き (daisuki) — love" },
+        { char: "私", meaning: "I / me", on: "シ", kun: "わたし", strokes: 7, w: "私 (watashi) — I / me" }
       ];
 
       // ==================== 5. ROW-BASED HIRAGANA & KATAKANA TABLES + TWINS/TRIPLETS ====================
@@ -1519,7 +1806,20 @@
         "えれべーたー": [{ text: "エレベーター", mean: "elevator" }],
         "あめりか": [{ text: "アメリカ", mean: "America" }],
         "めいし": [{ text: "名刺", mean: "business card" }],
-        "かぞく": [{ text: "家族", mean: "family" }]
+        "かぞく": [{ text: "家族", mean: "family" }],
+        "いって": [{ text: "行って", mean: "go (te-form)" }],
+        "おじょうず": [{ text: "お上手", mean: "skillful / good at" }],
+        "じょうず": [{ text: "上手", mean: "skillful" }],
+        "ひとつ": [{ text: "ひとつ", mean: "one (item)" }, { text: "一つ", mean: "one (Kanji)" }],
+        "ごふんくらい": [{ text: "五分くらい", mean: "about 5 minutes" }],
+        "このでんしゃ": [{ text: "この電車", mean: "this train" }],
+        "みたいです": [{ text: "見たいです", mean: "want to watch" }],
+        "いきたいです": [{ text: "行きたいです", mean: "want to go" }],
+        "だいすきです": [{ text: "大好きです", mean: "love / really like" }],
+        "おしょくじ": [{ text: "お食事", mean: "meal (polite)" }],
+        "おまちください": [{ text: "お待ちください", mean: "please wait" }],
+        "しょうしょう": [{ text: "少々", mean: "a moment" }],
+        "なに": [{ text: "何", mean: "what" }]
       };
 
       // ==================== 7. CONVERSATION PRACTICE SCENARIOS ====================
@@ -2463,7 +2763,7 @@
         document.getElementById("btnCompleteLesson").textContent = state.completedUnits.includes(u.id) ? "Studied ✅ (Review)" : "Mark Studied (+20 XP)";
         document.querySelectorAll(".lesson-subtab").forEach(b => b.classList.toggle("pill-active", b.dataset.subtab === state.lessonSubtab));
         document.querySelectorAll(".lesson-subpanel").forEach(p => p.classList.toggle("hidden", p.id !== `subtab-${state.lessonSubtab}`));
-        renderDialogueLines(); renderVocabCards(); renderGrammarNotes();
+        renderDialogueLines(); renderVocabCards(); renderUnitKanjiLesson(); renderGrammarNotes();
       }
 
       function renderDialogueLines() {
@@ -2519,6 +2819,7 @@
                 <button type="button" data-hear class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-bold min-h-[38px]">🔊 Hear</button>
               </div>
               <div class="jp-text text-xl font-bold pt-1">${escapeHtml(v.jp)}</div>
+              ${v.kana && v.kana !== v.jp ? `<div class="jp-text text-sm font-semibold opacity-85">${escapeHtml(v.kana)}</div>` : ""}
               ${state.showRomaji ? `<div class="text-sm text-muted font-medium">${escapeHtml(v.romaji)}</div>` : ""}
               <div class="text-sm font-bold">${escapeHtml(v.en)}</div>
               <p class="text-xs text-muted pt-1">${escapeHtml(v.note)}</p>
@@ -2533,6 +2834,203 @@
           });
           grid.appendChild(card);
         });
+      }
+
+      function jumpToTraceKanji(kanjiChar) {
+        const idx = KANJI_TRACE_DATA.findIndex(k => k.char === kanjiChar);
+        state.traceScript = "kanji";
+        drawIndex = idx >= 0 ? idx : 0;
+        state.activeTab = "practice";
+        state.activeSkill = "writing";
+        state.writingMode = "draw";
+        saveState();
+        switchTab("practice");
+        switchSkill("writing");
+        switchWritingMode("draw");
+        showToast(`Tracing Kanji: ${kanjiChar}`);
+      }
+
+      // Reusable Connect Kana <-> Kanji Matching Engine (used in both Unit Kanji Lesson & Skill Practice)
+      const kmBoards = {
+        unit: { pairs: [], rightOrder: [], matchedIds: [], selLeft: null, selRight: null, showHints: false, unitId: "u1", filter: "all", rewarded: false },
+        prac: { pairs: [], rightOrder: [], matchedIds: [], selLeft: null, selRight: null, showHints: false, unitId: "all", filter: "all", rewarded: false }
+      };
+
+      function getKanjiMatchPool(unitId, filterMode) {
+        const targetUnits = unitId === "all" ? UNITS : UNITS.filter(u => u.id === unitId);
+        const pool = [];
+        const seen = new Set();
+        const hasKanji = (s) => /[\u4e00-\u9faf]/.test(s);
+
+        targetUnits.forEach(u => {
+          if (filterMode !== "chars") {
+            u.vocab.forEach(v => {
+              if (hasKanji(v.jp) && v.kana && v.kana !== v.jp) {
+                const key = `w:${v.jp}`;
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  pool.push({ id: key, kanji: v.jp, kana: v.kana, romaji: v.romaji, en: v.en, speak: v.jp, kind: "word" });
+                }
+              }
+            });
+          }
+          if (filterMode !== "words") {
+            (u.kanji || []).forEach(k => {
+              const key = `c:${k.char}`;
+              if (!seen.has(key)) {
+                seen.add(key);
+                const mainKana = k.kun && k.kun !== "—" ? k.kun.split("・")[0] : k.on.split("・")[0];
+                pool.push({ id: key, kanji: k.char, kana: mainKana, romaji: `${k.meaning}`, en: `${k.meaning} (${k.word})`, speak: k.word, kind: "char" });
+              }
+            });
+          }
+        });
+        return pool;
+      }
+
+      function initKanaKanjiMatch(scope, unitId) {
+        const b = kmBoards[scope];
+        b.unitId = unitId;
+        const pool = getKanjiMatchPool(unitId, b.filter);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        const count = Math.min(5, shuffled.length);
+        b.pairs = shuffled.slice(0, count);
+        b.rightOrder = [...b.pairs].sort(() => Math.random() - 0.5);
+        b.matchedIds = [];
+        b.selLeft = null;
+        b.selRight = null;
+        b.rewarded = false;
+        const fb = document.getElementById(scope === "unit" ? "unitKmFeedback" : "pracKmFeedback");
+        if (fb) fb.classList.add("hidden");
+        renderKanaKanjiMatch(scope);
+      }
+
+      function renderKanaKanjiMatch(scope) {
+        const b = kmBoards[scope];
+        const leftEl = document.getElementById(scope === "unit" ? "unitKmLeft" : "pracKmLeft");
+        const rightEl = document.getElementById(scope === "unit" ? "unitKmRight" : "pracKmRight");
+        const scoreEl = document.getElementById(scope === "unit" ? "unitKmScore" : "pracKmScore");
+        const hintsBtn = document.getElementById(scope === "unit" ? "btnUnitKmHints" : "btnPracKmHints");
+        if (!leftEl || !rightEl) return;
+
+        if (scoreEl) scoreEl.textContent = `${b.matchedIds.length} / ${b.pairs.length} matched`;
+        if (hintsBtn) hintsBtn.textContent = b.showHints ? "English Hints: ON" : "English Hints: OFF";
+
+        leftEl.innerHTML = "";
+        b.pairs.forEach(item => {
+          const isMatched = b.matchedIds.includes(item.id);
+          const isSel = b.selLeft === item.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isMatched;
+          btn.className = `w-full rounded-2xl p-3.5 text-left min-h-[64px] transition-colors flex flex-col justify-center ${isMatched ? "opacity-55 border-2" : (isSel ? "pill-active" : "surface-card hover:border-blue-600")}`;
+          if (isMatched) { btn.style.borderColor = "var(--success)"; btn.style.backgroundColor = "var(--success-bg)"; }
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="jp-text text-xl sm:text-2xl font-bold">${escapeHtml(item.kanji)}</span>${isMatched ? `<span class="text-sm font-bold">✓</span>` : ""}</div>${b.showHints ? `<div class="text-xs opacity-80 pt-0.5">${escapeHtml(item.en)}</div>` : ""}`;
+          btn.addEventListener("click", () => handleKmPick(scope, "left", item.id));
+          leftEl.appendChild(btn);
+        });
+
+        rightEl.innerHTML = "";
+        b.rightOrder.forEach(item => {
+          const isMatched = b.matchedIds.includes(item.id);
+          const isSel = b.selRight === item.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isMatched;
+          btn.className = `w-full rounded-2xl p-3.5 text-left min-h-[64px] transition-colors flex flex-col justify-center ${isMatched ? "opacity-55 border-2" : (isSel ? "pill-active" : "surface-card hover:border-blue-600")}`;
+          if (isMatched) { btn.style.borderColor = "var(--success)"; btn.style.backgroundColor = "var(--success-bg)"; }
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="jp-text text-lg sm:text-xl font-bold">${escapeHtml(item.kana)}</span>${isMatched ? `<span class="text-sm font-bold">✓</span>` : ""}</div>${state.showRomaji && item.kind === "word" ? `<div class="text-xs opacity-75 pt-0.5">${escapeHtml(item.romaji)}</div>` : ""}`;
+          btn.addEventListener("click", () => handleKmPick(scope, "right", item.id));
+          rightEl.appendChild(btn);
+        });
+      }
+
+      function handleKmPick(scope, side, id) {
+        const b = kmBoards[scope];
+        if (b.matchedIds.includes(id)) return;
+        if (side === "left") b.selLeft = (b.selLeft === id) ? null : id;
+        else b.selRight = (b.selRight === id) ? null : id;
+
+        const fb = document.getElementById(scope === "unit" ? "unitKmFeedback" : "pracKmFeedback");
+        if (b.selLeft && b.selRight) {
+          if (b.selLeft === b.selRight) {
+            const matched = b.pairs.find(p => p.id === b.selLeft);
+            b.matchedIds.push(b.selLeft);
+            b.selLeft = null;
+            b.selRight = null;
+            playChime("success");
+            if (matched) speakJapanese(matched.speak);
+            if (fb) {
+              fb.classList.remove("hidden");
+              fb.style.borderColor = "var(--success)";
+              fb.style.backgroundColor = "var(--success-bg)";
+              if (b.matchedIds.length === b.pairs.length) {
+                fb.textContent = `Round complete! You connected all ${b.pairs.length} Kana ↔ Kanji pairs! (+15 XP)`;
+                if (!b.rewarded) { b.rewarded = true; state.writeMastered += 1; awardXp(15, "Kana ↔ Kanji matched!"); }
+              } else {
+                fb.textContent = `Matched! ${matched.kanji} = ${matched.kana} (${matched.en})`;
+              }
+            }
+          } else {
+            const leftItem = b.pairs.find(p => p.id === b.selLeft);
+            const rightItem = b.pairs.find(p => p.id === b.selRight);
+            b.selLeft = null;
+            b.selRight = null;
+            playChime("try");
+            if (fb) {
+              fb.classList.remove("hidden");
+              fb.style.borderColor = "var(--danger)";
+              fb.style.backgroundColor = "var(--danger-bg)";
+              fb.textContent = `Not a match yet — ${leftItem ? leftItem.kanji : ""} doesn't read as ${rightItem ? rightItem.kana : ""}. Try another pair!`;
+            }
+          }
+        }
+        renderKanaKanjiMatch(scope);
+      }
+
+      function renderUnitKanjiLesson() {
+        const u = getSelectedUnit();
+        const kanjiList = u.kanji || [];
+        const intro = document.getElementById("unitKanjiIntro");
+        const countBadge = document.getElementById("unitKanjiCount");
+        const grid = document.getElementById("unitKanjiCards");
+        const kmTitle = document.getElementById("unitKmTitle");
+        if (!grid) return;
+
+        if (intro) intro.textContent = `Master the ${kanjiList.length} key Kanji featured in Unit ${u.num}: ${u.title}.`;
+        if (countBadge) countBadge.textContent = `${kanjiList.length} Unit Kanji`;
+        if (kmTitle) kmTitle.textContent = `🔗 Connect Kana ↔ Kanji (Unit ${u.num} Drill)`;
+
+        grid.innerHTML = "";
+        kanjiList.forEach(k => {
+          const card = document.createElement("div");
+          card.className = "surface-card rounded-2xl p-4 flex flex-col justify-between gap-3";
+          card.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              <div class="jp-text text-5xl font-bold leading-none px-3 py-2.5 rounded-2xl surface-subtle shrink-0">${escapeHtml(k.char)}</div>
+              <div class="space-y-1 min-w-0">
+                <div class="font-bold text-base leading-snug">${escapeHtml(k.meaning)}</div>
+                <div class="text-xs font-semibold text-muted">${k.strokes} strokes · On: ${escapeHtml(k.on)} · Kun: ${escapeHtml(k.kun)}</div>
+                <div class="text-sm font-bold pt-0.5 jp-text">${escapeHtml(k.word)} <span class="font-normal opacity-80">(${escapeHtml(k.kana)})</span></div>
+                ${state.showRomaji ? `<div class="text-xs text-muted">${escapeHtml(k.romaji)} — ${escapeHtml(k.wordEn)}</div>` : `<div class="text-xs text-muted">${escapeHtml(k.wordEn)}</div>`}
+                <p class="text-xs text-muted pt-0.5">${escapeHtml(k.tip)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-hear-k class="btn-secondary rounded-xl px-3.5 py-2 text-xs font-bold min-h-[40px] flex-1">🔊 Hear Word</button>
+              <button type="button" data-trace-k class="btn-primary rounded-xl px-3.5 py-2 text-xs font-bold min-h-[40px] flex-1">🖌️ Trace ${escapeHtml(k.char)}</button>
+            </div>
+          `;
+          card.querySelector("[data-hear-k]").addEventListener("click", () => speakJapanese(k.word));
+          card.querySelector("[data-trace-k]").addEventListener("click", () => jumpToTraceKanji(k.char));
+          grid.appendChild(card);
+        });
+
+        if (kmBoards.unit.unitId !== u.id || !kmBoards.unit.pairs.length) {
+          initKanaKanjiMatch("unit", u.id);
+        } else {
+          renderKanaKanjiMatch("unit");
+        }
       }
 
       function renderGrammarNotes() {
@@ -2721,6 +3219,7 @@
         document.querySelectorAll(".wmode-btn").forEach(b => b.classList.toggle("pill-active", b.dataset.wmode === mode));
         document.querySelectorAll(".wmode-panel").forEach(p => p.classList.toggle("hidden", p.id !== `wmode-${mode}`));
         if (mode === "tiles") loadTilePrompt();
+        if (mode === "match") initKanaKanjiMatch("prac", state.practiceUnit);
         if (mode === "type") renderImeWriter();
         if (mode === "draw") setTimeout(() => { resizeDrawCanvas(); renderTraceStudio(); }, 30);
       }
@@ -2739,9 +3238,72 @@
         document.getElementById("wtPromptEn").textContent = item.en;
         document.getElementById("wtGrammarTip").textContent = item.tip;
         document.getElementById("wtFeedback").classList.add("hidden");
+        document.getElementById("wtFeedbackAction").classList.add("hidden");
+        document.getElementById("wtTypeFeedback").classList.add("hidden");
+        wtStep2Committed = "";
+        const s2Inp = document.getElementById("wtTypeInput");
+        if (s2Inp) s2Inp.value = "";
+        const refEl = document.getElementById("wtStep2RefJp");
+        if (refEl) { refEl.textContent = item.answer.join(""); refEl.classList.add("hidden"); }
+        const refBtn = document.getElementById("btnWtStep2ToggleHint");
+        if (refBtn) refBtn.textContent = "Show Japanese Reference";
+        const guideEl = document.getElementById("wtStep2RomajiGuide");
+        if (guideEl) guideEl.textContent = `Romaji guide: ${item.romaji}  (Try typing: ${item.typeGuide || item.romaji})`;
         tileTrayItems = [];
         tileBankItems = [...item.answer, ...item.distractors].map((text, idx) => ({ id: `${item.id}_${idx}`, text, used: false })).sort(() => Math.random() - 0.5);
+        setTileWritingStep(1);
         renderTileWriting();
+        updateWtStep2Display();
+      }
+
+      let wtCurrentStep = 1;
+      let wtStep2Committed = "";
+      let wtStep2ImeMode = "kanji";
+
+      function normalizeJpForCheck(str) {
+        return (str || "").replace(/[\s\u3000。、！？,.!?・]/g, "").trim();
+      }
+
+      function setTileWritingStep(step) {
+        wtCurrentStep = step;
+        document.getElementById("wtStep1Box").classList.toggle("hidden", step !== 1);
+        document.getElementById("wtStep2Box").classList.toggle("hidden", step !== 2);
+        document.getElementById("btnWtStep1Tab").classList.toggle("pill-active", step === 1);
+        document.getElementById("btnWtStep2Tab").classList.toggle("pill-active", step === 2);
+        if (step === 2) updateWtStep2Display();
+      }
+
+      function updateWtStep2Display() {
+        const inp = document.getElementById("wtTypeInput");
+        if (!inp) return;
+        const raw = inp.value;
+        const cands = getImeCandidates(raw, wtStep2ImeMode);
+        const livePreview = cands.length ? cands[0].text : "";
+        const outEl = document.getElementById("wtTypeComposedOut");
+        outEl.innerHTML = wtStep2Committed
+          ? `<span>${escapeHtml(wtStep2Committed)}</span><span class="underline decoration-2 opacity-75">${escapeHtml(livePreview)}</span>`
+          : (livePreview ? `<span class="underline decoration-2 opacity-80">${escapeHtml(livePreview)}</span>` : `<span class="text-muted text-base font-normal">Start typing romaji word by word below…</span>`);
+
+        const candBox = document.getElementById("wtTypeCandidates");
+        candBox.innerHTML = "";
+        if (!cands.length) {
+          candBox.innerHTML = `<span class="text-xs text-muted">Type romaji for each word, then tap the matching Kana or Kanji button.</span>`;
+          return;
+        }
+        cands.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `btn-secondary rounded-xl px-3.5 py-2 text-sm sm:text-base font-bold min-h-[44px] flex items-center gap-1.5 ${idx === 0 ? "pill-active" : ""}`;
+          btn.innerHTML = `<span class="jp-text text-lg">${escapeHtml(c.text)}</span><span class="text-xs opacity-75">${escapeHtml(c.mean)}</span>`;
+          btn.addEventListener("click", () => {
+            wtStep2Committed += c.text;
+            inp.value = "";
+            inp.focus();
+            updateWtStep2Display();
+            speakJapanese(c.text);
+          });
+          candBox.appendChild(btn);
+        });
       }
 
       function renderTileWriting() {
@@ -3099,13 +3661,6 @@
               selectedKana = { ...cell, group: row.label };
               renderKanaSpotlight();
               renderKanaTables();
-      buildOnScreenKeyboard("wkTapKeyboard", "wkInput", updateImeDisplay, () => document.getElementById("btnWkCommitWord").click());
-      buildOnScreenKeyboard("convTapKeyboard", "convInput", updateConvImeDisplay, () => {
-        const raw = document.getElementById("convInput").value.trim();
-        if (!raw) return;
-        const cands = getImeCandidates(raw, state.convImeMode);
-        if (cands.length) { convCommitted += cands[0].text; document.getElementById("convInput").value = ""; updateConvImeDisplay(); }
-      });
               speakJapanese(cell.h);
             });
             rowEl.appendChild(btn);
@@ -3400,6 +3955,7 @@
         if (state.activeSkill === "listening") nextListenQuestion();
         if (state.activeSkill === "reading") renderReadingPassage();
         if (state.activeSkill === "writing" && state.writingMode === "tiles") loadTilePrompt();
+        if (state.activeSkill === "writing" && state.writingMode === "match") initKanaKanjiMatch("prac", state.practiceUnit);
       });
       document.getElementById("btnToggleListenTranscript").addEventListener("click", () => { state.listenShowText = !state.listenShowText; saveState(); renderListenPromptText(); });
       document.getElementById("btnListenPlay").addEventListener("click", () => { if (currentListenItem) speakJapanese(currentListenItem.target.jp, { rate: 0.85 }); });
@@ -3418,19 +3974,127 @@
       document.getElementById("btnWtNext").addEventListener("click", () => { const l = getFilteredTilePrompts(); currentTileIndex = (currentTileIndex + 1) % l.length; loadTilePrompt(); });
       document.getElementById("btnWtClear").addEventListener("click", () => { tileTrayItems = []; tileBankItems.forEach(t => { t.used = false; }); renderTileWriting(); });
       document.getElementById("btnWtHearTarget").addEventListener("click", () => { const l = getFilteredTilePrompts(); speakJapanese(l[currentTileIndex % l.length].answer.join("")); });
+      document.getElementById("btnWtStep1Tab").addEventListener("click", () => setTileWritingStep(1));
+      document.getElementById("btnWtStep2Tab").addEventListener("click", () => setTileWritingStep(2));
+      document.getElementById("btnGoStep2Type").addEventListener("click", () => setTileWritingStep(2));
+      document.getElementById("btnWtBackToStep1").addEventListener("click", () => setTileWritingStep(1));
+
       document.getElementById("btnWtCheck").addEventListener("click", () => {
         const l = getFilteredTilePrompts(); const item = l[currentTileIndex % l.length];
         const built = tileTrayItems.map(t => t.text).join(""); const target = item.answer.join("");
-        const fb = document.getElementById("wtFeedback"); fb.classList.remove("hidden");
+        const fb = document.getElementById("wtFeedback");
+        const fbText = document.getElementById("wtFeedbackText");
+        const fbAct = document.getElementById("wtFeedbackAction");
+        fb.classList.remove("hidden");
         if (built === target) {
           fb.style.borderColor = "var(--success)"; fb.style.backgroundColor = "var(--success-bg)";
-          fb.textContent = `Excellent! ${target} (${item.romaji})`;
-          state.writeMastered += 1; playChime("success"); awardXp(15, "Sentence built!"); speakJapanese(target);
+          fbText.textContent = `Step 1 Complete! ${target} (${item.romaji}) — Now practice typing it manually in Step 2!`;
+          fbAct.classList.remove("hidden");
+          state.writeMastered += 1; playChime("success"); awardXp(15, "Step 1 Blocks complete!"); speakJapanese(target);
         } else {
           fb.style.borderColor = "var(--danger)"; fb.style.backgroundColor = "var(--danger-bg)";
-          fb.textContent = `Not quite yet — try again or tap Hear Hint. Pattern: ${item.tip}`; playChime("try");
+          fbText.textContent = `Not quite yet — try again or tap Hear Hint. Pattern: ${item.tip}`;
+          fbAct.classList.add("hidden");
+          playChime("try");
         }
       });
+
+      // Wire Step 2 Manual Typing
+      document.querySelectorAll(".step2-ime-btn").forEach(b => b.addEventListener("click", () => {
+        wtStep2ImeMode = b.dataset.step2ime;
+        document.querySelectorAll(".step2-ime-btn").forEach(x => x.classList.toggle("pill-active", x.dataset.step2ime === wtStep2ImeMode));
+        updateWtStep2Display();
+      }));
+      ["input", "keyup", "change", "compositionend"].forEach(ev => {
+        document.getElementById("wtTypeInput").addEventListener(ev, updateWtStep2Display);
+      });
+      document.getElementById("wtTypeInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const raw = document.getElementById("wtTypeInput").value.trim();
+          if (raw) {
+            e.preventDefault();
+            const cands = getImeCandidates(raw, wtStep2ImeMode);
+            if (cands.length) { wtStep2Committed += cands[0].text; document.getElementById("wtTypeInput").value = ""; updateWtStep2Display(); }
+          }
+        }
+      });
+      document.getElementById("btnWtTypeCommit").addEventListener("click", () => {
+        const raw = document.getElementById("wtTypeInput").value.trim();
+        if (!raw) return;
+        const cands = getImeCandidates(raw, wtStep2ImeMode);
+        if (cands.length) { wtStep2Committed += cands[0].text; document.getElementById("wtTypeInput").value = ""; updateWtStep2Display(); }
+      });
+      document.getElementById("btnWtTypeClear").addEventListener("click", () => {
+        wtStep2Committed = "";
+        document.getElementById("wtTypeInput").value = "";
+        document.getElementById("wtTypeFeedback").classList.add("hidden");
+        updateWtStep2Display();
+      });
+      document.getElementById("btnWtTypeSpeak").addEventListener("click", () => {
+        const raw = document.getElementById("wtTypeInput").value.trim();
+        const cands = raw ? getImeCandidates(raw, wtStep2ImeMode) : [];
+        const full = wtStep2Committed + (cands.length ? cands[0].text : "");
+        if (full) speakJapanese(full); else showToast("Type some Japanese first!");
+      });
+      document.getElementById("btnWtStep2Hear").addEventListener("click", () => {
+        const l = getFilteredTilePrompts();
+        speakJapanese(l[currentTileIndex % l.length].answer.join(""));
+      });
+      document.getElementById("btnWtStep2ToggleHint").addEventListener("click", () => {
+        const ref = document.getElementById("wtStep2RefJp");
+        const hidden = ref.classList.toggle("hidden");
+        document.getElementById("btnWtStep2ToggleHint").textContent = hidden ? "Show Japanese Reference" : "Hide Japanese Reference";
+      });
+      document.getElementById("btnToggleWtStep2Kb").addEventListener("click", () => {
+        const kb = document.getElementById("wtStep2TapKeyboard");
+        const hidden = kb.classList.toggle("hidden");
+        document.getElementById("btnToggleWtStep2Kb").textContent = hidden ? "⌨️ Show Tap Keyboard" : "⌨️ Hide Tap Keyboard";
+      });
+      document.getElementById("btnWtTypeReveal").addEventListener("click", () => {
+        const l = getFilteredTilePrompts(); const item = l[currentTileIndex % l.length];
+        wtStep2Committed = item.answer.join("");
+        document.getElementById("wtTypeInput").value = "";
+        updateWtStep2Display();
+        speakJapanese(wtStep2Committed);
+      });
+      document.getElementById("btnWtTypeCheck").addEventListener("click", () => {
+        const raw = document.getElementById("wtTypeInput").value.trim();
+        if (raw) {
+          const cands = getImeCandidates(raw, wtStep2ImeMode);
+          if (cands.length) { wtStep2Committed += cands[0].text; document.getElementById("wtTypeInput").value = ""; updateWtStep2Display(); }
+        }
+        const l = getFilteredTilePrompts(); const item = l[currentTileIndex % l.length];
+        const target = item.answer.join("");
+        const normAns = normalizeJpForCheck(wtStep2Committed);
+        const validSet = new Set([normalizeJpForCheck(target), ...(item.accepted || []).map(normalizeJpForCheck)]);
+        const fb = document.getElementById("wtTypeFeedback");
+        fb.classList.remove("hidden");
+        if (normAns && validSet.has(normAns)) {
+          fb.style.borderColor = "var(--success)"; fb.style.backgroundColor = "var(--success-bg)";
+          fb.textContent = `Step 2 Complete! You typed ${wtStep2Committed.trim()} (${item.romaji}) — +15 XP!`;
+          state.writeMastered += 1; playChime("success"); awardXp(15, "Step 2 manual typing complete!"); speakJapanese(target);
+        } else {
+          fb.style.borderColor = "var(--danger)"; fb.style.backgroundColor = "var(--danger-bg)";
+          fb.textContent = `You typed "${wtStep2Committed.trim() || "(empty)"}". Target: ${target} (${item.romaji}). Tip: type one word at a time and tap the matching candidate.`;
+          playChime("try");
+        }
+      });
+      document.getElementById("btnWtTypeNext").addEventListener("click", () => {
+        const l = getFilteredTilePrompts();
+        currentTileIndex = (currentTileIndex + 1) % l.length;
+        loadTilePrompt();
+      });
+
+      // Wire Kana <-> Kanji Match Controls (Unit Lesson & Skill Practice)
+      document.getElementById("btnUnitKmHints").addEventListener("click", () => { kmBoards.unit.showHints = !kmBoards.unit.showHints; renderKanaKanjiMatch("unit"); });
+      document.getElementById("btnUnitKmShuffle").addEventListener("click", () => initKanaKanjiMatch("unit", getSelectedUnit().id));
+      document.getElementById("btnPracKmHints").addEventListener("click", () => { kmBoards.prac.showHints = !kmBoards.prac.showHints; renderKanaKanjiMatch("prac"); });
+      document.getElementById("btnPracKmShuffle").addEventListener("click", () => initKanaKanjiMatch("prac", state.practiceUnit));
+      document.querySelectorAll(".km-filter-btn").forEach(b => b.addEventListener("click", () => {
+        kmBoards.prac.filter = b.dataset.kmfilter;
+        document.querySelectorAll(".km-filter-btn").forEach(x => x.classList.toggle("pill-active", x.dataset.kmfilter === kmBoards.prac.filter));
+        initKanaKanjiMatch("prac", state.practiceUnit);
+      }));
 
       // Wire IME Writer
       document.querySelectorAll(".ime-mode-btn").forEach(b => b.addEventListener("click", () => { state.imeMode = b.dataset.ime; saveState(); renderImeWriter(); }));
@@ -3776,6 +4440,14 @@
       renderPhraseGrid();
       renderKanaTables();
       renderCustomList();
+      buildOnScreenKeyboard("wtStep2TapKeyboard", "wtTypeInput", updateWtStep2Display, () => document.getElementById("btnWtTypeCommit").click());
+      buildOnScreenKeyboard("wkTapKeyboard", "wkInput", updateImeDisplay, () => document.getElementById("btnWkCommitWord").click());
+      buildOnScreenKeyboard("convTapKeyboard", "convInput", updateConvImeDisplay, () => {
+        const raw = document.getElementById("convInput").value.trim();
+        if (!raw) return;
+        const cands = getImeCandidates(raw, state.convImeMode);
+        if (cands.length) { convCommitted += cands[0].text; document.getElementById("convInput").value = ""; updateConvImeDisplay(); }
+      });
       saveState();
       applyAccessibility();
       switchTab(state.activeTab || "path");
