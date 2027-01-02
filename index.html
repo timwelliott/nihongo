@@ -385,7 +385,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 id="unitKmTitle" class="text-base sm:text-lg font-bold">🔗 Connect Kana ↔ Kanji (Unit Drill)</h4>
-                  <p class="text-xs sm:text-sm text-muted">Tap a Kanji on the left, then tap its matching Kana reading on the right.</p>
+                  <p class="text-xs sm:text-sm text-muted">Tap a Kanji on the left, then tap the Hiragana reading you encountered in this unit on the right. (Note: dictionaries show On'yomi in Katakana just as a label, but real Kanji readings are written in Hiragana!)</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span id="unitKmScore" class="text-xs font-bold px-2.5 py-1 rounded-lg surface-card">0 / 0 matched</span>
@@ -1175,14 +1175,14 @@
             { jp: "よろしくお願いします", kana: "よろしくおねがいします", romaji: "yoroshiku onegai shimasu", pos: "Expression", en: "Pleased to meet you", note: "Essential polite closing to any introduction." }
           ],
           kanji: [
-            { char: "日", meaning: "sun / day", on: "ニチ・ジツ", kun: "ひ・か", strokes: 4, word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Looks like a window framing the rising sun." },
-            { char: "本", meaning: "origin / book", on: "ホン", kun: "もと", strokes: 5, word: "日本", kana: "にほん", romaji: "Nihon", wordEn: "Japan (origin of the sun)", tip: "A tree (木) with a line marking its roots/origin." },
-            { char: "語", meaning: "language / word", on: "ゴ", kun: "かた(る)", strokes: 14, word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Speech (言) + five (五) + mouth (口) = words & language." },
-            { char: "上", meaning: "up / above / good", on: "ジョウ", kun: "うえ・あ(がる)", strokes: 3, word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful / good at", tip: "Points upward above a flat baseline." },
-            { char: "手", meaning: "hand", on: "シュ", kun: "て", strokes: 4, word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful (lit. 'good hand')", tip: "Looks like fingers spreading out from a palm." },
-            { char: "今", meaning: "now / present", on: "コン・キン", kun: "いま", strokes: 4, word: "今", kana: "いま", romaji: "ima", wordEn: "now", tip: "A roof sheltering this exact moment." },
-            { char: "勉", meaning: "diligence / exert", on: "ベン", kun: "つと(める)", strokes: 10, word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "Includes 力 (power/effort) on the right." },
-            { char: "強", meaning: "strong / push oneself", on: "キョウ・ゴウ", kun: "つよ(い)", strokes: 11, word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "A bow (弓) drawn strong — together 勉強 means study." }
+            { char: "日", meaning: "sun / day", on: "ニチ・ジツ", kun: "ひ・か", strokes: 4, unitKana: "に", word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Looks like a window framing the rising sun." },
+            { char: "本", meaning: "origin / book", on: "ホン", kun: "もと", strokes: 5, unitKana: "ほん", word: "日本", kana: "にほん", romaji: "Nihon", wordEn: "Japan (origin of the sun)", tip: "A tree (木) with a line marking its roots/origin." },
+            { char: "語", meaning: "language / word", on: "ゴ", kun: "かた(る)", strokes: 14, unitKana: "ご", word: "日本語", kana: "にほんご", romaji: "Nihongo", wordEn: "Japanese language", tip: "Speech (言) + five (五) + mouth (口) = words & language." },
+            { char: "上", meaning: "up / above / good", on: "ジョウ", kun: "うえ・あ(がる)", strokes: 3, unitKana: "じょう", word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful / good at", tip: "Points upward above a flat baseline." },
+            { char: "手", meaning: "hand", on: "シュ", kun: "て", strokes: 4, unitKana: "ず", word: "お上手", kana: "おじょうず", romaji: "ojōzu", wordEn: "skillful (lit. 'good hand')", tip: "Looks like fingers spreading out from a palm." },
+            { char: "今", meaning: "now / present", on: "コン・キン", kun: "いま", strokes: 4, unitKana: "いま", word: "今", kana: "いま", romaji: "ima", wordEn: "now", tip: "A roof sheltering this exact moment." },
+            { char: "勉", meaning: "diligence / exert", on: "ベン", kun: "つと(める)", strokes: 10, unitKana: "べん", word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "Includes 力 (power/effort) on the right." },
+            { char: "強", meaning: "strong / push oneself", on: "キョウ・ゴウ", kun: "つよ(い)", strokes: 11, unitKana: "きょう", word: "勉強", kana: "べんきょう", romaji: "benkyō", wordEn: "study", tip: "A bow (弓) drawn strong — together 勉強 means study." }
           ],
           grammar: [
             { title: "1. Topic Particle は (wa) & Polite です (desu)", body: "Basic Japanese frame: [Topic] は [Description] です. As a particle, は is pronounced 'wa'. When the topic is obvious ('I'), Japanese speakers often drop 私は and say simply エリオットです." },
@@ -1224,12 +1224,12 @@
             { jp: "あります", kana: "あります", romaji: "arimasu", pos: "Verb", en: "there is / it is located", note: "Used for inanimate things like elevators, rooms, and stations." }
           ],
           kanji: [
-            { char: "少", meaning: "a little / few", on: "ショウ", kun: "すこ(し)・すく(ない)", strokes: 4, word: "少し", kana: "すこし", romaji: "sukoshi", wordEn: "a little", tip: "Small (小) with an extra slash cutting it even smaller." },
-            { char: "話", meaning: "speak / talk / story", on: "ワ", kun: "はな(す)・はなし", strokes: 13, word: "話して", kana: "はなして", romaji: "hanashite", wordEn: "speak (te-form)", tip: "Words (言) + tongue (舌) = speaking." },
-            { char: "大", meaning: "big / great", on: "ダイ・タイ", kun: "おお(きい)", strokes: 3, word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / all right", tip: "A person stretching both arms wide." },
-            { char: "丈", meaning: "sturdy / height", on: "ジョウ", kun: "たけ", strokes: 3, word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / no problem", tip: "Part of 大丈夫 (originally 'a strong, reliable person')." },
-            { char: "行", meaning: "go / travel", on: "コウ・ギョウ", kun: "い(く)・ゆ(く)", strokes: 6, word: "行って", kana: "いって", romaji: "itte", wordEn: "go (and…)", tip: "Looks like a crossroads where you walk forward." },
-            { char: "右", meaning: "right (direction)", on: "ウ・ユウ", kun: "みぎ", strokes: 5, word: "右", kana: "みぎ", romaji: "migi", wordEn: "right side", tip: "A hand above a mouth (口) — right hand brings food to mouth." }
+            { char: "少", meaning: "a little / few", on: "ショウ", kun: "すこ(し)・すく(ない)", strokes: 4, unitKana: "すこ(し)", word: "少し", kana: "すこし", romaji: "sukoshi", wordEn: "a little", tip: "Small (小) with an extra slash cutting it even smaller." },
+            { char: "話", meaning: "speak / talk / story", on: "ワ", kun: "はな(す)・はなし", strokes: 13, unitKana: "はな(して)", word: "話して", kana: "はなして", romaji: "hanashite", wordEn: "speak (te-form)", tip: "Words (言) + tongue (舌) = speaking." },
+            { char: "大", meaning: "big / great", on: "ダイ・タイ", kun: "おお(きい)", strokes: 3, unitKana: "だい", word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / all right", tip: "A person stretching both arms wide." },
+            { char: "丈", meaning: "sturdy / height", on: "ジョウ", kun: "たけ", strokes: 3, unitKana: "じょう", word: "大丈夫", kana: "だいじょうぶ", romaji: "daijōbu", wordEn: "okay / no problem", tip: "Part of 大丈夫 (originally 'a strong, reliable person')." },
+            { char: "行", meaning: "go / travel", on: "コウ・ギョウ", kun: "い(く)・ゆ(く)", strokes: 6, unitKana: "い(って)", word: "行って", kana: "いって", romaji: "itte", wordEn: "go (and…)", tip: "Looks like a crossroads where you walk forward." },
+            { char: "右", meaning: "right (direction)", on: "ウ・ユウ", kun: "みぎ", strokes: 5, unitKana: "みぎ", word: "右", kana: "みぎ", romaji: "migi", wordEn: "right side", tip: "A hand above a mouth (口) — right hand brings food to mouth." }
           ],
           grammar: [
             { title: "1. Polite Requests: 〜てください vs 〜ていただけますか", body: "Verb (て-form) + ください means 'Please do ~'. Upgrading to 〜ていただけますか means 'Could you kindly ~?', ideal for staff and strangers." },
@@ -1268,13 +1268,13 @@
             { jp: "お会計", kana: "おかいけい", romaji: "okaikei", pos: "Noun", en: "the check / bill", note: "Bonus essential café word: say お会計をお願いします when ready to pay." }
           ],
           kanji: [
-            { char: "注", meaning: "pour / focus / order", on: "チュウ", kun: "そそ(ぐ)", strokes: 8, word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Water radical (氵) + master (主)." },
-            { char: "文", meaning: "writing / text", on: "ブン・モン", kun: "ふみ", strokes: 4, word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Crossed strokes representing written characters." },
-            { char: "熱", meaning: "hot / heat", on: "ネツ", kun: "あつ(い)", strokes: 15, word: "熱い", kana: "あつい", romaji: "atsui", wordEn: "hot (drink/food)", tip: "The 4 dots at the bottom (灬) mean fire/heat!" },
-            { char: "緑", meaning: "green", on: "リョク", kun: "みどり", strokes: 14, word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Thread radical (糸) on the left — green silk dye." },
-            { char: "茶", meaning: "tea", on: "チャ・サ", kun: "—", strokes: 9, word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Grass/plant top (艹) + roof + tree (木) = tea leaves." },
-            { char: "食", meaning: "eat / meal / food", on: "ショク", kun: "た(べる)", strokes: 9, word: "お食事", kana: "おしょくじ", romaji: "oshokuji", wordEn: "meal / food", tip: "A roof over a bowl of good (良) food." },
-            { char: "待", meaning: "wait", on: "タイ", kun: "ま(つ)", strokes: 9, word: "お待ちください", kana: "おまちください", romaji: "omachi kudasai", wordEn: "please wait", tip: "Step/road (彳) + temple (寺) = waiting at a temple." }
+            { char: "注", meaning: "pour / focus / order", on: "チュウ", kun: "そそ(ぐ)", strokes: 8, unitKana: "ちゅう", word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Water radical (氵) + master (主)." },
+            { char: "文", meaning: "writing / text", on: "ブン・モン", kun: "ふみ", strokes: 4, unitKana: "もん", word: "注文", kana: "ちゅうもん", romaji: "chūmon", wordEn: "order", tip: "Crossed strokes representing written characters." },
+            { char: "熱", meaning: "hot / heat", on: "ネツ", kun: "あつ(い)", strokes: 15, unitKana: "あつ(い)", word: "熱い", kana: "あつい", romaji: "atsui", wordEn: "hot (drink/food)", tip: "The 4 dots at the bottom (灬) mean fire/heat!" },
+            { char: "緑", meaning: "green", on: "リョク", kun: "みどり", strokes: 14, unitKana: "りょく", word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Thread radical (糸) on the left — green silk dye." },
+            { char: "茶", meaning: "tea", on: "チャ・サ", kun: "—", strokes: 9, unitKana: "ちゃ", word: "緑茶", kana: "りょくちゃ", romaji: "ryokucha", wordEn: "green tea", tip: "Grass/plant top (艹) + roof + tree (木) = tea leaves." },
+            { char: "食", meaning: "eat / meal / food", on: "ショク", kun: "た(べる)", strokes: 9, unitKana: "しょく", word: "お食事", kana: "おしょくじ", romaji: "oshokuji", wordEn: "meal / food", tip: "A roof over a bowl of good (良) food." },
+            { char: "待", meaning: "wait", on: "タイ", kun: "ま(つ)", strokes: 9, unitKana: "ま(ち)", word: "お待ちください", kana: "おまちください", romaji: "omachi kudasai", wordEn: "please wait", tip: "Step/road (彳) + temple (寺) = waiting at a temple." }
           ],
           grammar: [
             { title: "1. Object Particle を (o) + ください", body: "Put the item before を and add ください: お水をください (Water, please)." },
@@ -1315,14 +1315,14 @@
             { jp: "ありがとうございます", kana: "ありがとうございます", romaji: "arigatō gozaimasu", pos: "Expression", en: "Thank you very much", note: "Polite thank-you." }
           ],
           kanji: [
-            { char: "電", meaning: "electricity", on: "デン", kun: "—", strokes: 13, word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Rain (雨) on top + lightning bolt below = electricity." },
-            { char: "車", meaning: "vehicle / car / wheel", on: "シャ", kun: "くるま", strokes: 7, word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Top-down picture of a wheeled cart with an axle." },
-            { char: "新", meaning: "new", on: "シン", kun: "あたら(しい)", strokes: 13, word: "新宿", kana: "しんじゅく", romaji: "Shinjuku", wordEn: "Shinjuku", tip: "Standing tree + axe = freshly cut, new." },
-            { char: "次", meaning: "next / order", on: "ジ・シ", kun: "つぎ・つ(ぐ)", strokes: 6, word: "次の駅", kana: "つぎのえき", romaji: "tsugi no eki", wordEn: "the next station", tip: "Two ice drops (冫) + yawn (欠) = moving on to the next." },
-            { char: "駅", meaning: "train station", on: "エキ", kun: "—", strokes: 14, word: "駅", kana: "えき", romaji: "eki", wordEn: "station", tip: "Horse (馬) on the left — historically a post-horse relay station!" },
-            { char: "五", meaning: "five", on: "ゴ", kun: "いつ(つ)", strokes: 4, word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Four clean strokes forming a balanced '5'." },
-            { char: "分", meaning: "minute / divide / understand", on: "フン・ブン", kun: "わ(かる)", strokes: 4, word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Eight (八) + sword (刀) = dividing an hour into minutes." },
-            { char: "助", meaning: "help / save / assist", on: "ジョ", kun: "たす(ける)・たす(かる)", strokes: 7, word: "助かりました", kana: "たすかりました", romaji: "tasukarimashita", wordEn: "That really helped!", tip: "Has power (力) on the right — lending strength to help." }
+            { char: "電", meaning: "electricity", on: "デン", kun: "—", strokes: 13, unitKana: "でん", word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Rain (雨) on top + lightning bolt below = electricity." },
+            { char: "車", meaning: "vehicle / car / wheel", on: "シャ", kun: "くるま", strokes: 7, unitKana: "しゃ", word: "電車", kana: "でんしゃ", romaji: "densha", wordEn: "train", tip: "Top-down picture of a wheeled cart with an axle." },
+            { char: "新", meaning: "new", on: "シン", kun: "あたら(しい)", strokes: 13, unitKana: "しん", word: "新宿", kana: "しんじゅく", romaji: "Shinjuku", wordEn: "Shinjuku", tip: "Standing tree + axe = freshly cut, new." },
+            { char: "次", meaning: "next / order", on: "ジ・シ", kun: "つぎ・つ(ぐ)", strokes: 6, unitKana: "つぎ", word: "次の駅", kana: "つぎのえき", romaji: "tsugi no eki", wordEn: "the next station", tip: "Two ice drops (冫) + yawn (欠) = moving on to the next." },
+            { char: "駅", meaning: "train station", on: "エキ", kun: "—", strokes: 14, unitKana: "えき", word: "駅", kana: "えき", romaji: "eki", wordEn: "station", tip: "Horse (馬) on the left — historically a post-horse relay station!" },
+            { char: "五", meaning: "five", on: "ゴ", kun: "いつ(つ)", strokes: 4, unitKana: "ご", word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Four clean strokes forming a balanced '5'." },
+            { char: "分", meaning: "minute / divide / understand", on: "フン・ブン", kun: "わ(かる)", strokes: 4, unitKana: "ふん", word: "五分", kana: "ごふん", romaji: "go-fun", wordEn: "five minutes", tip: "Eight (八) + sword (刀) = dividing an hour into minutes." },
+            { char: "助", meaning: "help / save / assist", on: "ジョ", kun: "たす(ける)・たす(かる)", strokes: 7, unitKana: "たす(かりました)", word: "助かりました", kana: "たすかりました", romaji: "tasukarimashita", wordEn: "That really helped!", tip: "Has power (力) on the right — lending strength to help." }
           ],
           grammar: [
             { title: "1. Direction に (ni) vs Method で (de)", body: "Use に for destination (新宿に行きます) and で for mode of transport (電車で行きます)." },
@@ -1360,16 +1360,16 @@
             { jp: "も", kana: "も", romaji: "mo", pos: "Particle", en: "too / also", note: "私も = me too / I also." }
           ],
           kanji: [
-            { char: "週", meaning: "week", on: "シュウ", kun: "—", strokes: 11, word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "Road radical (辶) wrapping around a cycle (周) = a week." },
-            { char: "末", meaning: "end / tip", on: "マツ", kun: "すえ", strokes: 5, word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "A tree (木) with a long top branch — the very end." },
-            { char: "何", meaning: "what", on: "カ", kun: "なに・なん", strokes: 7, word: "何", kana: "なに", romaji: "nani", wordEn: "what", tip: "Person (亻) + 可 = a person asking 'what?'" },
-            { char: "映", meaning: "reflect / project", on: "エイ", kun: "うつ(る)", strokes: 9, word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "Sun/light (日) + center (央) = projecting light onto a screen." },
-            { char: "画", meaning: "picture / drawing", on: "ガ・カク", kun: "—", strokes: 8, word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "A framed rice field (田) inside a border = a picture frame." },
-            { char: "見", meaning: "see / watch / look", on: "ケン", kun: "み(る)", strokes: 7, word: "見たいです", kana: "みたいです", romaji: "mitai desu", wordEn: "want to watch", tip: "An eye (目) on walking legs (儿) looking around!" },
-            { char: "好", meaning: "like / fond of", on: "コウ", kun: "す(き)・この(む)", strokes: 6, word: "大好き", kana: "だいすき", romaji: "daisuki", wordEn: "love / really like", tip: "Woman (女) + child (子) = warmth and affection." },
-            { char: "音", meaning: "sound", on: "オン・イン", kun: "おと・ね", strokes: 9, word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Stand (立) above sun/mouth (日) — sound rising up." },
-            { char: "楽", meaning: "comfort / fun / music", on: "ガク・ラク", kun: "たの(しい)", strokes: 13, word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Bells on a wooden stand (木) making joyful music." },
-            { char: "私", meaning: "I / me / private", on: "シ", kun: "わたし・わたくし", strokes: 7, word: "私", kana: "わたし", romaji: "watashi", wordEn: "I / me", tip: "Grain stalk (禾) + elbow (ム) = personal harvest / self." }
+            { char: "週", meaning: "week", on: "シュウ", kun: "—", strokes: 11, unitKana: "しゅう", word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "Road radical (辶) wrapping around a cycle (周) = a week." },
+            { char: "末", meaning: "end / tip", on: "マツ", kun: "すえ", strokes: 5, unitKana: "まつ", word: "週末", kana: "しゅうまつ", romaji: "shūmatsu", wordEn: "weekend", tip: "A tree (木) with a long top branch — the very end." },
+            { char: "何", meaning: "what", on: "カ", kun: "なに・なん", strokes: 7, unitKana: "なに", word: "何", kana: "なに", romaji: "nani", wordEn: "what", tip: "Person (亻) + 可 = a person asking 'what?'" },
+            { char: "映", meaning: "reflect / project", on: "エイ", kun: "うつ(る)", strokes: 9, unitKana: "えい", word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "Sun/light (日) + center (央) = projecting light onto a screen." },
+            { char: "画", meaning: "picture / drawing", on: "ガ・カク", kun: "—", strokes: 8, unitKana: "が", word: "映画", kana: "えいが", romaji: "eiga", wordEn: "movie", tip: "A framed rice field (田) inside a border = a picture frame." },
+            { char: "見", meaning: "see / watch / look", on: "ケン", kun: "み(る)", strokes: 7, unitKana: "み(たい)", word: "見たいです", kana: "みたいです", romaji: "mitai desu", wordEn: "want to watch", tip: "An eye (目) on walking legs (儿) looking around!" },
+            { char: "好", meaning: "like / fond of", on: "コウ", kun: "す(き)・この(む)", strokes: 6, unitKana: "す(き)", word: "大好き", kana: "だいすき", romaji: "daisuki", wordEn: "love / really like", tip: "Woman (女) + child (子) = warmth and affection." },
+            { char: "音", meaning: "sound", on: "オン・イン", kun: "おと・ね", strokes: 9, unitKana: "おん", word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Stand (立) above sun/mouth (日) — sound rising up." },
+            { char: "楽", meaning: "comfort / fun / music", on: "ガク・ラク", kun: "たの(しい)", strokes: 13, unitKana: "がく", word: "音楽", kana: "おんがく", romaji: "ongaku", wordEn: "music", tip: "Bells on a wooden stand (木) making joyful music." },
+            { char: "私", meaning: "I / me / private", on: "シ", kun: "わたし・わたくし", strokes: 7, unitKana: "わたし", word: "私", kana: "わたし", romaji: "watashi", wordEn: "I / me", tip: "Grain stalk (禾) + elbow (ム) = personal harvest / self." }
           ],
           grammar: [
             { title: "1. Desires: Verb Stem + たいです", body: "Attach たいです to the ます-stem: 見ます → 見たいです (want to watch); 行きます → 行きたいです (want to go)." },
@@ -2881,8 +2881,8 @@
               const key = `c:${k.char}`;
               if (!seen.has(key)) {
                 seen.add(key);
-                const mainKana = k.kun && k.kun !== "—" ? k.kun.split("・")[0] : k.on.split("・")[0];
-                pool.push({ id: key, kanji: k.char, kana: mainKana, romaji: `${k.meaning}`, en: `${k.meaning} (${k.word})`, speak: k.word, kind: "char" });
+                const mainKana = k.unitKana || (k.kun && k.kun !== "—" ? k.kun.split("・")[0] : k.kana);
+                pool.push({ id: key, kanji: k.char, kana: mainKana, romaji: `in ${k.word} (${k.kana})`, en: `${k.meaning} — in ${k.word}`, speak: k.word, kind: "char" });
               }
             });
           }
@@ -3012,7 +3012,8 @@
               <div class="jp-text text-5xl font-bold leading-none px-3 py-2.5 rounded-2xl surface-subtle shrink-0">${escapeHtml(k.char)}</div>
               <div class="space-y-1 min-w-0">
                 <div class="font-bold text-base leading-snug">${escapeHtml(k.meaning)}</div>
-                <div class="text-xs font-semibold text-muted">${k.strokes} strokes · On: ${escapeHtml(k.on)} · Kun: ${escapeHtml(k.kun)}</div>
+                <div class="text-xs font-bold">In this unit: <span class="jp-text">${escapeHtml(k.unitKana || k.kana)}</span></div>
+                <div class="text-xs font-semibold text-muted">${k.strokes} strokes · Dict On: ${escapeHtml(k.on)} · Kun: ${escapeHtml(k.kun)}</div>
                 <div class="text-sm font-bold pt-0.5 jp-text">${escapeHtml(k.word)} <span class="font-normal opacity-80">(${escapeHtml(k.kana)})</span></div>
                 ${state.showRomaji ? `<div class="text-xs text-muted">${escapeHtml(k.romaji)} — ${escapeHtml(k.wordEn)}</div>` : `<div class="text-xs text-muted">${escapeHtml(k.wordEn)}</div>`}
                 <p class="text-xs text-muted pt-0.5">${escapeHtml(k.tip)}</p>
