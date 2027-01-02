@@ -924,11 +924,11 @@
           <div id="kanaDoubleVowelRows" class="space-y-2"></div>
         </div>
 
-        <!-- Table 7: Special & Extended Loanword Combinations -->
+        <!-- Table 7: Katakana-Only Loanword Combinations & Long-Vowel Bar -->
         <div class="space-y-3 pt-4">
           <div>
-            <h3 class="text-lg font-bold">7. Special &amp; Extended Loanword Combinations (ー &amp; Foreign Sounds)</h3>
-            <p class="text-xs text-muted">Used for long vowels (<strong>ー</strong>) and modern loanwords like <strong>ティ (ti)</strong> in Timothy (ティモシー) or <strong>ファ (fa)</strong>.</p>
+            <h3 class="text-lg font-bold">7. Katakana-Only Loanword Combinations &amp; Long-Vowel Bar (ー)</h3>
+            <p class="text-xs text-muted">The long-vowel bar <strong>ー</strong> and foreign loanword sounds like <strong>ティ (ti)</strong> in Timothy (ティモシー) or <strong>ファ (fa)</strong> are used in <strong>Katakana</strong>—not standard Hiragana—so this table always displays Katakana.</p>
           </div>
           <div id="kanaSpecialGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
         </div>
@@ -1900,28 +1900,28 @@
           { h:"せい", k:"セー", r:"sei → sē", formula:"せ + い = せい (long ē) · Katakana: セー", w:"せんせい", wr:"sensei", we:"teacher" },
           { h:"とう", k:"トー", r:"tou → tō", formula:"と + う = とう (long ō) · Katakana: トー", w:"とうきょう", wr:"Tōkyō", we:"Tokyo" }
         ]},
-        { label: "Combo Long", cells: [
-          { h:"らー", k:"ラー", r:"raa / rā", formula:"Katakana long ā with ー (ラーメン)", w:"ラーメン", wr:"rāmen", we:"ramen" },
-          { h:"ひー", k:"ヒー", r:"hii / hī", formula:"Katakana long ī with ー (コーヒー)", w:"コーヒー", wr:"kōhī", we:"coffee" },
-          { h:"しゅう", k:"シュー", r:"shuu / shū", formula:"しゅ + う = しゅう (long ū) · Katakana: シュー", w:"しゅうまつ", wr:"shūmatsu", we:"weekend" },
-          { h:"けい", k:"ケー", r:"kei → kē", formula:"け + い = けい (long ē) · Katakana: ケー", w:"おかいけい", wr:"okaikei", we:"the check / bill" },
-          { h:"きょう", k:"キョー", r:"kyou / kyō", formula:"きょ + う = きょう (long ō) · Katakana: キョー", w:"べんきょう", wr:"benkyō", we:"study" }
+        { label: "Everyday", cells: [
+          { h:"まあ", k:"マー", r:"maa / mā", formula:"Hiragana: ま + あ = まあ · Katakana: マ + ー = マー", w:"まあまあ", wr:"māmā", we:"so-so / pretty good" },
+          { h:"ちい", k:"チー", r:"chii / chī", formula:"Hiragana: ち + い = ちい · Katakana: チ + ー = チー", w:"ちいさい", wr:"chiisai", we:"small" },
+          { h:"しゅう", k:"シュー", r:"shuu / shū", formula:"Hiragana: しゅ + う = しゅう · Katakana: シュ + ー = シュー", w:"しゅうまつ", wr:"shūmatsu", we:"weekend" },
+          { h:"けい", k:"ケー", r:"kei → kē", formula:"Hiragana: け + い = けい · Katakana: ケ + ー = ケー", w:"おかいけい", wr:"okaikei", we:"the check / bill" },
+          { h:"きょう", k:"キョー", r:"kyou / kyō", formula:"Hiragana: きょ + う = きょう · Katakana: キョ + ー = キョー", w:"べんきょう", wr:"benkyō", we:"study" }
         ]}
       ];
 
       const KANA_SPECIAL_COMBOS = [
-        { h:"っ", k:"ッ", r:"double (kk/tt)", formula:"Small tsu pauses before next consonant", w:"ゆっくり", wr:"yukkuri", we:"slowly" },
-        { h:"ー", k:"ー", r:"- (long vowel)", formula:"Type '-' in Romaji → ー", w:"コーヒー", wr:"kōhī", we:"coffee" },
-        { h:"ふぁ", k:"ファ", r:"fa", formula:"ふ/フ + ぁ/ァ = ファ", w:"ファン", wr:"fan", we:"fan" },
-        { h:"ふぃ", k:"フィ", r:"fi", formula:"ふ/フ + ぃ/ィ = フィ", w:"フィルム", wr:"firumu", we:"film" },
-        { h:"ふぇ", k:"フェ", r:"fe", formula:"ふ/フ + ぇ/ェ = フェ", w:"カフェ", wr:"kafe", we:"café" },
-        { h:"ふぉ", k:"フォ", r:"fo", formula:"ふ/フ + ぉ/ォ = フォ", w:"フォーク", wr:"fōku", we:"fork" },
-        { h:"てぃ", k:"ティ", r:"ti", formula:"て/テ + ぃ/ィ = ティ", w:"ティモシー", wr:"Timoshī", we:"Timothy" },
-        { h:"でぃ", k:"ディ", r:"di", formula:"で/デ + ぃ/ィ = ディ", w:"ディナー", wr:"dinā", we:"dinner" },
-        { h:"うぃ", k:"ウィ", r:"wi", formula:"う/ウ + ぃ/ィ = ウィ", w:"ウィンドウ", wr:"windō", we:"window" },
-        { h:"うぇ", k:"ウェ", r:"we", formula:"う/ウ + ぇ/ェ = ウェ", w:"ウェブ", wr:"webu", we:"web" },
-        { h:"ちぇ", k:"チェ", r:"che", formula:"ち/チ + ぇ/ェ = チェ", w:"チェック", wr:"chekku", we:"check" },
-        { h:"じぇ", k:"ジェ", r:"je", formula:"じ/ジ + ぇ/ェ = ジェ", w:"ジェット", wr:"jetto", we:"jet" }
+        { h:"ー", k:"ー", r:"- (long vowel)", formula:"Katakana long-vowel bar: type '-' in Romaji → ー", w:"コーヒー", wr:"kōhī", we:"coffee", katakanaOnly: true },
+        { h:"ラー", k:"ラー", r:"rā (ra-)", formula:"Katakana long vowel example: ラ + ー = ラー", w:"ラーメン", wr:"rāmen", we:"ramen", katakanaOnly: true },
+        { h:"ファ", k:"ファ", r:"fa", formula:"Katakana loanword: フ + ァ = ファ", w:"ファン", wr:"fan", we:"fan", katakanaOnly: true },
+        { h:"フィ", k:"フィ", r:"fi", formula:"Katakana loanword: フ + ィ = フィ", w:"フィルム", wr:"firumu", we:"film", katakanaOnly: true },
+        { h:"フェ", k:"フェ", r:"fe", formula:"Katakana loanword: フ + ェ = フェ", w:"カフェ", wr:"kafe", we:"café", katakanaOnly: true },
+        { h:"フォ", k:"フォ", r:"fo", formula:"Katakana loanword: フ + ォ = フォ", w:"フォーク", wr:"fōku", we:"fork", katakanaOnly: true },
+        { h:"ティ", k:"ティ", r:"ti", formula:"Katakana loanword: テ + ィ = ティ", w:"ティモシー", wr:"Timoshī", we:"Timothy", katakanaOnly: true },
+        { h:"ディ", k:"ディ", r:"di", formula:"Katakana loanword: デ + ィ = ディ", w:"ディナー", wr:"dinā", we:"dinner", katakanaOnly: true },
+        { h:"ウィ", k:"ウィ", r:"wi", formula:"Katakana loanword: ウ + ィ = ウィ", w:"ウィンドウ", wr:"windō", we:"window", katakanaOnly: true },
+        { h:"ウェ", k:"ウェ", r:"we", formula:"Katakana loanword: ウ + ェ = ウェ", w:"ウェブ", wr:"webu", we:"web", katakanaOnly: true },
+        { h:"チェ", k:"チェ", r:"che", formula:"Katakana loanword: チ + ェ = チェ", w:"チェック", wr:"chekku", we:"check", katakanaOnly: true },
+        { h:"ジェ", k:"ジェ", r:"je", formula:"Katakana loanword: ジ + ェ = ジェ", w:"ジェット", wr:"jetto", we:"jet", katakanaOnly: true }
       ];
 
       const FLAT_KANA_BASIC = KANA_BASIC_ROWS.flatMap(r => r.cells.filter(Boolean));
@@ -4012,7 +4012,7 @@
         const isHira = state.kanaScript === "h";
         document.getElementById("spotChar").textContent = isHira ? selectedKana.h : selectedKana.k;
         document.getElementById("spotRomaji").textContent = selectedKana.r;
-        document.getElementById("spotScript").textContent = isHira ? "Hiragana" : "Katakana";
+        document.getElementById("spotScript").textContent = selectedKana.katakanaOnly ? "Katakana (Loanword)" : (isHira ? "Hiragana" : "Katakana");
         const grpEl = document.getElementById("spotGroup");
         grpEl.textContent = selectedKana.formula || selectedKana.group || "Basic Row";
         document.getElementById("spotWord").innerHTML = `<span class="jp-text font-bold">${escapeHtml(selectedKana.w)}</span> (${escapeHtml(selectedKana.wr)}) — ${escapeHtml(selectedKana.we)}`;
