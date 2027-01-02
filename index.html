@@ -912,10 +912,22 @@
           <div id="kanaSokuonRows" class="space-y-2"></div>
         </div>
 
-        <!-- Table 6: Special & Extended Loanword Combinations -->
+        <!-- Table 6: Double / Long Vowels — Chōon (aa, ii, uu, ee/ei, oo/ou & Katakana ー) -->
         <div class="space-y-3 pt-4">
           <div>
-            <h3 class="text-lg font-bold">6. Special &amp; Extended Loanword Combinations (ー &amp; Foreign Sounds)</h3>
+            <h3 class="text-lg font-bold">6. Double / Long Vowels — Chōon (長音 · aa, ii, uu, ei/ee, ou/oo &amp; ー)</h3>
+            <p class="text-xs text-muted">Holding a vowel for two beats changes meaning (e.g., <strong>おばさん</strong> aunt vs <strong>おばあさん</strong> grandmother). In Hiragana, long <strong>ē</strong> is usually spelled <strong>えい</strong> and long <strong>ō</strong> is usually spelled <strong>おう</strong> (sometimes <strong>おお</strong>); in Katakana, every long vowel uses <strong>ー</strong>.</p>
+          </div>
+          <div class="kana-row-grid text-center text-xs font-bold uppercase text-muted pb-1">
+            <div>Pattern</div><div>ā (a)</div><div>ī (i)</div><div>ū (u)</div><div>ē (e)</div><div>ō (o)</div>
+          </div>
+          <div id="kanaDoubleVowelRows" class="space-y-2"></div>
+        </div>
+
+        <!-- Table 7: Special & Extended Loanword Combinations -->
+        <div class="space-y-3 pt-4">
+          <div>
+            <h3 class="text-lg font-bold">7. Special &amp; Extended Loanword Combinations (ー &amp; Foreign Sounds)</h3>
             <p class="text-xs text-muted">Used for long vowels (<strong>ー</strong>) and modern loanwords like <strong>ティ (ti)</strong> in Timothy (ティモシー) or <strong>ファ (fa)</strong>.</p>
           </div>
           <div id="kanaSpecialGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
@@ -1863,6 +1875,37 @@
           { h:"っぷ", k:"ップ", r:"ppu", formula:"っ + ぷ = っぷ (pp)", w:"きっぷ", wr:"kippu", we:"ticket" },
           { h:"っぺ", k:"ッペ", r:"ppe", formula:"っ + ぺ = っぺ (pp)", w:"ほっぺ", wr:"hoppe", we:"cheek" },
           { h:"っぽ", k:"ッポ", r:"ppo", formula:"っ + ぽ = っぽ (pp)", w:"にっぽん", wr:"Nippon", we:"Japan" }
+        ]}
+      ];
+
+      const KANA_DOUBLE_VOWEL_ROWS = [
+        { label: "Pure Vowels", cells: [
+          { h:"ああ", k:"アー", r:"aa / ā", formula:"Hiragana: あ + あ · Katakana: ア + ー", w:"おかあさん", wr:"okāsan", we:"mother" },
+          { h:"いい", k:"イー", r:"ii / ī", formula:"Hiragana: い + い · Katakana: イ + ー", w:"いいです", wr:"ii desu", we:"good / nice" },
+          { h:"うう", k:"ウー", r:"uu / ū", formula:"Hiragana: う + う · Katakana: ウ + ー", w:"くうこう", wr:"kūkō", we:"airport" },
+          { h:"ええ", k:"エー", r:"ee / ē", formula:"Hiragana: え + え (or えい) · Katakana: エ + ー", w:"おねえさん", wr:"onēsan", we:"older sister" },
+          { h:"おお", k:"オー", r:"oo / ō", formula:"Hiragana: お + お (special oo words) · Katakana: オ + ー", w:"おおさか", wr:"Ōsaka", we:"Osaka" }
+        ]},
+        { label: "ei / ou Rule", cells: [
+          { h:"かあ", k:"カー", r:"kaa / kā", formula:"a-sound + あ = long ā (Katakana: カー)", w:"カード", wr:"kādo", we:"card" },
+          { h:"きい", k:"キー", r:"kii / kī", formula:"i-sound + い = long ī (Katakana: キー)", w:"おおきい", wr:"ōkii", we:"big" },
+          { h:"くう", k:"クー", r:"kuu / kū", formula:"u-sound + う = long ū (Katakana: クー)", w:"くうき", wr:"kūki", we:"air / atmosphere" },
+          { h:"えい", k:"エー", r:"ei → ē", formula:"Most common long ē: e-sound + い (えいが, せんせい)", w:"えいが", wr:"eiga", we:"movie" },
+          { h:"おう", k:"オー", r:"ou → ō", formula:"Most common long ō: o-sound + う (ありがとう, とうきょう)", w:"ありがとう", wr:"arigatō", we:"thank you" }
+        ]},
+        { label: "S / T / K", cells: [
+          { h:"さあ", k:"サー", r:"saa / sā", formula:"さ + あ = さあ · Katakana: サー", w:"サービス", wr:"sābisu", we:"service / complimentary" },
+          { h:"しい", k:"シー", r:"shii / shī", formula:"し + い = しい · Katakana: シー", w:"おいしい", wr:"oishii", we:"delicious" },
+          { h:"すう", k:"スー", r:"suu / sū", formula:"す + う = すう · Katakana: スー", w:"スーパー", wr:"sūpā", we:"supermarket" },
+          { h:"せい", k:"セー", r:"sei → sē", formula:"せ + い = せい (long ē) · Katakana: セー", w:"せんせい", wr:"sensei", we:"teacher" },
+          { h:"とう", k:"トー", r:"tou → tō", formula:"と + う = とう (long ō) · Katakana: トー", w:"とうきょう", wr:"Tōkyō", we:"Tokyo" }
+        ]},
+        { label: "Combo Long", cells: [
+          { h:"らー", k:"ラー", r:"raa / rā", formula:"Katakana long ā with ー (ラーメン)", w:"ラーメン", wr:"rāmen", we:"ramen" },
+          { h:"ひー", k:"ヒー", r:"hii / hī", formula:"Katakana long ī with ー (コーヒー)", w:"コーヒー", wr:"kōhī", we:"coffee" },
+          { h:"しゅう", k:"シュー", r:"shuu / shū", formula:"しゅ + う = しゅう (long ū) · Katakana: シュー", w:"しゅうまつ", wr:"shūmatsu", we:"weekend" },
+          { h:"けい", k:"ケー", r:"kei → kē", formula:"け + い = けい (long ē) · Katakana: ケー", w:"おかいけい", wr:"okaikei", we:"the check / bill" },
+          { h:"きょう", k:"キョー", r:"kyou / kyō", formula:"きょ + う = きょう (long ō) · Katakana: キョー", w:"べんきょう", wr:"benkyō", we:"study" }
         ]}
       ];
 
@@ -3914,7 +3957,37 @@
           sokBox.appendChild(rowEl);
         });
 
-        // 6. Special & Loanword Combinations
+        // 6. Double / Long Vowels — Chōon
+        const dvBox = document.getElementById("kanaDoubleVowelRows");
+        if (dvBox) {
+          dvBox.innerHTML = "";
+          KANA_DOUBLE_VOWEL_ROWS.forEach(row => {
+            const rowEl = document.createElement("div");
+            rowEl.className = "kana-row-grid";
+            const lbl = document.createElement("div");
+            lbl.className = "surface-subtle rounded-xl flex items-center justify-center text-xs font-bold px-1 text-center";
+            lbl.textContent = row.label;
+            rowEl.appendChild(lbl);
+
+            row.cells.forEach(cell => {
+              const ch = isHira ? cell.h : cell.k;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `surface-card tap-target rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center gap-0.5 hover:border-blue-600 transition-colors ${selectedKana.r === cell.r ? "pill-active" : ""}`;
+              btn.innerHTML = `<span class="jp-text text-xl sm:text-2xl font-bold leading-none">${ch}</span><span class="text-xs font-semibold opacity-80">${escapeHtml(cell.r)}</span>`;
+              btn.addEventListener("click", () => {
+                selectedKana = { ...cell, group: "Long Vowel (" + row.label + ")" };
+                renderKanaSpotlight();
+                renderKanaTables();
+                speakJapanese(cell.w);
+              });
+              rowEl.appendChild(btn);
+            });
+            dvBox.appendChild(rowEl);
+          });
+        }
+
+        // 7. Special & Loanword Combinations
         const specBox = document.getElementById("kanaSpecialGrid");
         specBox.innerHTML = "";
         KANA_SPECIAL_COMBOS.forEach(cell => {
